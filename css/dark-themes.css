@@ -1,0 +1,377 @@
+/* ============================================================
+   STRICTLY BACKGROUND-FOCUSED UNIFIED DARK PALETTES
+   Preserves Hybrid C visuals, Onest + IBM Plex Mono, and exact card layout.
+   3 Selectable Dark Background Options matching Hero tone:
+     theme-d1 · Pure Black       (#000000 seamless Hero match)
+     theme-d2 · Deep Obsidian    (#06080D neutral dark obsidian with subtle lift)
+     theme-d3 · Midnight Indigo  (#070B16 dark indigo echoing photo light gradients)
+   ============================================================ */
+
+body.theme-dark {
+  --d-bg: #000000;
+  --d-surface: #090b10;
+  --d-surface-2: #0e1118;
+  --d-ink: #f4f5f7;
+  --d-muted: #98a1b3;
+  --d-line: rgba(255, 255, 255, 0.11);
+  --d-line-strong: rgba(255, 255, 255, 0.22);
+  --d-hover-border: rgba(96, 165, 250, 0.44);
+  background: var(--d-bg);
+  color: var(--d-ink);
+  padding-bottom: 0;
+}
+
+/* 01 · Pure Black (#000000 exact match to Hero canvas) */
+body.theme-d1 {
+  --d-bg: #000000;
+  --d-surface: #08090d;
+  --d-surface-2: #0e1017;
+}
+
+/* 02 · Deep Obsidian (#06080D seamless dark charcoal-obsidian) */
+body.theme-d2 {
+  --d-bg: #06080d;
+  --d-surface: #0c0f17;
+  --d-surface-2: #121622;
+  --d-line: rgba(255, 255, 255, 0.12);
+}
+
+body.theme-d2 .c1-hero,
+body.theme-d2 .page-banner {
+  background: linear-gradient(180deg, #000000 0%, #06080d 100%);
+}
+
+/* 03 · Midnight Indigo (#070B16 subtle sapphire-slate harmonizing with photo light gradients) */
+body.theme-d3 {
+  --d-bg: #070b16;
+  --d-surface: #0c1222;
+  --d-surface-2: #11192e;
+  --d-line: rgba(148, 175, 235, 0.16);
+  --d-line-strong: rgba(148, 175, 235, 0.28);
+}
+
+body.theme-d3 .c1-hero,
+body.theme-d3 .page-banner {
+  background: linear-gradient(180deg, #000000 0%, #070b16 100%);
+}
+
+body.theme-d3 .c1-projects {
+  background:
+    radial-gradient(ellipse 80% 42% at 50% 0%, rgba(59, 130, 246, 0.10), transparent 70%),
+    #070b16;
+}
+
+/* Unified Dark Canvas across Sections */
+body.theme-dark .c1-projects,
+body.theme-dark .catalog-body,
+body.theme-dark .ai-page-body,
+body.theme-dark .recog-body,
+body.theme-dark .c1-case-body {
+  background: var(--d-bg);
+  color: var(--d-ink);
+  border-top: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-about-band {
+  background: var(--d-surface);
+  color: var(--d-ink);
+  border-top: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-section-head h2,
+body.theme-dark .domain-head h2,
+body.theme-dark .recog-section h2,
+body.theme-dark .c1-about-main h2,
+body.theme-dark .c1-exp-col h4,
+body.theme-dark .c1-portrait-meta strong,
+body.theme-dark .c1-star-row h3,
+body.theme-dark .c1-next-btn {
+  color: var(--d-ink);
+}
+
+body.theme-dark .c1-section-head .eyebrow,
+body.theme-dark .c1-about-bio,
+body.theme-dark .c1-exp-col p,
+body.theme-dark .c1-portrait-meta,
+body.theme-dark .domain-head p,
+body.theme-dark .catalog-counter,
+body.theme-dark .c1-recog-row p {
+  color: var(--d-muted);
+}
+
+body.theme-dark .c1-all-link {
+  color: var(--d-ink);
+  border-bottom-color: var(--d-line-strong);
+}
+
+body.theme-dark .c1-expertise-row,
+body.theme-dark .domain-head,
+body.theme-dark .c1-star-row,
+body.theme-dark .c1-next-bar {
+  border-color: var(--d-line);
+}
+
+/* Unified Dark Cards — identical presentation across all 3 background options */
+body.theme-dark .c1-spotlight,
+body.theme-dark .c1-card,
+body.theme-dark .recog-card,
+body.theme-dark .talk-card,
+body.theme-dark .shorts-wrap,
+body.theme-dark .cert-list {
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-radius: 8px;
+}
+
+body.theme-dark .c1-spotlight:hover,
+body.theme-dark .c1-card:hover {
+  border-color: var(--d-hover-border);
+  box-shadow: 0 22px 56px rgba(37, 99, 235, 0.14);
+}
+
+/* Hybrid C refined soft indigo/cobalt grade so gradients stand out cleanly */
+body.theme-dark .c1-spotlight-media img,
+body.theme-dark .c1-card-media img {
+  filter: saturate(0.84) contrast(1.03) brightness(1.03);
+}
+
+body.theme-dark .c1-card-media {
+  border-bottom: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-card--wide .c1-card-media {
+  border-bottom: none;
+  border-right: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-card-body h3,
+body.theme-dark .recog-card h3,
+body.theme-dark .talk-card h3,
+body.theme-dark .short-title,
+body.theme-dark .cert-title {
+  color: #ffffff;
+}
+
+body.theme-dark .c1-card-tagline,
+body.theme-dark .c1-card-metric-sub,
+body.theme-dark .recog-card p,
+body.theme-dark .talk-card p,
+body.theme-dark .short-detail p,
+body.theme-dark .cert-role {
+  color: var(--d-muted);
+}
+
+body.theme-dark .c1-card-foot {
+  border-top-color: var(--d-line);
+}
+
+body.theme-dark .c1-card-metric-val,
+body.theme-dark .c1-metric-num,
+body.theme-dark .c1-metric-year,
+body.theme-dark .recog-metric {
+  color: #ffffff;
+}
+
+body.theme-dark .c1-card-year,
+body.theme-dark .cert-year {
+  color: var(--cobalt-bright);
+}
+
+body.theme-dark .c1-metric-strip {
+  background: var(--d-surface-2);
+  border-top: 1px solid var(--d-line);
+  color: var(--d-ink);
+}
+
+body.theme-dark .c1-metric-unit {
+  color: var(--d-muted);
+}
+
+/* Catalog Controls, Short Cards, Recognition & Case Study */
+body.theme-dark .catalog-controls {
+  background: rgba(6, 8, 13, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--d-line);
+}
+
+body.theme-dark .filter-pill {
+  background: var(--d-surface);
+  border-color: var(--d-line);
+  color: var(--d-muted);
+}
+
+body.theme-dark .filter-pill:hover {
+  color: #ffffff;
+  border-color: var(--d-line-strong);
+}
+
+body.theme-dark .filter-pill.is-active {
+  background: #ffffff;
+  color: #05060a;
+  border-color: #ffffff;
+}
+
+body.theme-dark .shorts-header {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom-color: var(--d-line);
+  color: var(--d-muted);
+}
+
+body.theme-dark .short-item,
+body.theme-dark .cert-row {
+  border-bottom-color: var(--d-line);
+}
+
+body.theme-dark .short-item summary:hover,
+body.theme-dark .cert-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+body.theme-dark .short-outcome,
+body.theme-dark .cert-num {
+  color: var(--cobalt-bright);
+}
+
+body.theme-dark .short-toggle,
+body.theme-dark .short-role,
+body.theme-dark .recog-org {
+  color: var(--d-muted);
+}
+
+body.theme-dark .recog-badge {
+  color: var(--cobalt-bright);
+  background: rgba(59, 130, 246, 0.16);
+}
+
+body.theme-dark .c1-case-kpis {
+  background: var(--d-surface);
+  border-top: 1px solid var(--d-line);
+  border-bottom: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-kpi-cell {
+  border-right-color: var(--d-line);
+}
+
+body.theme-dark .c1-kpi-val {
+  color: #ffffff;
+}
+
+body.theme-dark .c1-kpi-lbl {
+  color: var(--d-muted);
+}
+
+body.theme-dark .c1-star-row p {
+  color: rgba(244, 245, 248, 0.84);
+}
+
+body.theme-dark .c1-takeaway {
+  background: var(--d-surface-2);
+  border-left-color: var(--cobalt-bright);
+}
+
+body.theme-dark .c1-takeaway p {
+  color: #ffffff;
+}
+
+body.theme-dark .c1-arch-panel {
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+}
+
+body.theme-dark .c1-boundaries {
+  background: var(--d-surface);
+  border-color: var(--d-line);
+  color: var(--d-muted);
+}
+
+body.theme-dark .c1-boundaries strong {
+  color: #ffffff;
+}
+
+body.theme-dark .pill-btn--dark {
+  background: #ffffff;
+  color: #05060a;
+}
+
+body.theme-dark .pill-btn--dark:hover {
+  background: #e5e8f0;
+}
+
+/* Compact Bottom Background Switcher Bar */
+.palette-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.palette-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.palette-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cobalt-bright);
+  padding: 0 8px 0 12px;
+  white-space: nowrap;
+}
+
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(244, 245, 248, 0.72);
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.palette-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.palette-btn.is-active {
+  background: #ffffff;
+  color: #05060a;
+  font-weight: 600;
+}
+
+.palette-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.palette-btn.is-active .palette-swatch {
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 720px) {
+  .palette-label {
+    display: none;
+  }
+}

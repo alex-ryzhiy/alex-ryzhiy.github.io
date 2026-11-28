@@ -1,0 +1,299 @@
+/* ============================================================
+   OBSIDIAN & PAPER — SYSTEMS LATTICE (Onest + IBM Plex Mono)
+   All 3 Site Variants preserve Dark-Background Project Visuals
+   on Crisp #F4F4F0 Paper with 3 Clean Scale Cards (No 75+):
+     o1 · Obsidian Studio    (Dark studio photos — classic Ref 2 rhythm)
+     o2 · Obsidian Stipple   (Airy 3D point-cloud sculptures on black — SYNRA DNA)
+     o3 · Obsidian Wireframe (Precision dark isometric line art + compact 3-col rhythm)
+   ============================================================ */
+
+body.theme-c1 {
+  --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --paper: #f4f4f0;
+  --paper-pure: #ffffff;
+  --h1-track: -0.014em;
+  --h2-track: -0.012em;
+  --body-track: 0.006em;
+  font-family: var(--font-sans);
+  letter-spacing: var(--body-track);
+  background: var(--paper);
+  color: var(--ink-dark);
+}
+
+/* ============================================================
+   LOCKED HERO: SYSTEMS LATTICE + 3 CLEAN SCALE CARDS (NO 75+)
+   ============================================================ */
+body.theme-c1 .c1-hero {
+  min-height: clamp(590px, 80vh, 740px);
+  background: #000000;
+}
+
+body.theme-c1 .c1-hero-inner {
+  min-height: clamp(590px, 80vh, 740px);
+  padding-top: clamp(54px, 7.5vh, 86px);
+  padding-bottom: clamp(34px, 4.5vh, 52px);
+}
+
+.c1-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 240, 0.62);
+  margin-bottom: 22px;
+}
+
+.c1-hero-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cobalt-bright);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
+}
+
+body.theme-c1 .c1-hero-top {
+  max-width: 590px;
+}
+
+body.theme-c1 .c1-hero h1 {
+  font-size: clamp(2.85rem, 5.4vw, 4.85rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: var(--h1-track);
+  color: #f4f5f7;
+  margin-bottom: 22px;
+}
+
+body.theme-c1 .c1-hero-sub {
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  line-height: 1.66;
+  letter-spacing: var(--body-track);
+  color: rgba(244, 244, 240, 0.68);
+  max-width: 50ch;
+  margin-bottom: 32px;
+}
+
+/* 3 Clean Hairline Metric Cards (01 /03 — 03 /03) */
+body.theme-c1 .c1-hero-foot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 920px;
+  padding-top: 0;
+  margin-top: 48px;
+  border-top: none;
+}
+
+.c1-stat-card {
+  background: rgba(10, 11, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.c1-stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(16, 18, 24, 0.84);
+}
+
+.c1-stat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 244, 240, 0.42);
+}
+
+.c1-stat-card .c1-stat-val {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: var(--h2-track);
+  color: #ffffff;
+  line-height: 1;
+}
+
+.c1-stat-card .c1-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: rgba(244, 244, 240, 0.58);
+  line-height: 1.46;
+  max-width: none;
+}
+
+/* Open airy typography across Paper sections */
+body.theme-c1 .c1-section-head h2,
+body.theme-c1 .c1-spotlight-overlay h3,
+body.theme-c1 .c1-card-body h3,
+body.theme-c1 .c1-about-main h2,
+body.theme-c1 .c1-case-hero h1 {
+  font-weight: 500;
+  letter-spacing: var(--h2-track);
+}
+
+body.theme-c1 .c1-metric-num,
+body.theme-c1 .c1-card-metric-val,
+body.theme-c1 .c1-kpi-val {
+  font-weight: 500;
+  letter-spacing: var(--h2-track);
+}
+
+/* ============================================================
+   DARK CANVAS & WIREFRAME VISUAL CONTAINERS (Variants o2 & o3)
+   ============================================================ */
+.dark-vis-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dw-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c1-spotlight:hover .dw-svg,
+.c1-card:hover .dw-svg,
+.o3-card:hover .dw-svg {
+  transform: scale(1.03);
+}
+
+/* Variant o2 subtle lighter card media proportions */
+body.site-o2 .c1-spotlight-media {
+  min-height: clamp(340px, 40vw, 450px);
+  background: #030408;
+}
+
+body.site-o2 .c1-card-media {
+  aspect-ratio: 16 / 9.2;
+  background: #030408;
+}
+
+body.site-o2 .c1-card--wide .c1-card-media {
+  aspect-ratio: auto;
+  min-height: 255px;
+}
+
+/* ============================================================
+   VARIANT o3: COMPACT 3-COLUMN EDITORIAL + DARK WIREFRAME GRID
+   ============================================================ */
+.o3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.o3-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--paper-pure);
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.o3-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 18px 38px rgba(10, 12, 20, 0.08);
+}
+
+.o3-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #05070c;
+  overflow: hidden;
+}
+
+.o3-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 16px;
+}
+
+.o3-body h3 {
+  font-size: 1.16rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.26;
+  color: var(--ink-dark);
+  margin-bottom: 8px;
+}
+
+.o3-body p {
+  font-size: 0.86rem;
+  color: var(--ink-muted-light);
+  line-height: 1.5;
+}
+
+/* Dual-layer toggle inside Case Study for Variant o3 */
+.o3-case-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #e9ebe7;
+  border: 1px solid var(--line-light);
+  margin-bottom: 28px;
+}
+
+.o3-case-tab {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted-light);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.o3-case-tab.is-active {
+  background: #101216;
+  color: #ffffff;
+}
+
+.proto-dock .proto-sub-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.65;
+  margin-left: 6px;
+}
+
+@media (max-width: 1020px) {
+  .o3-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body.theme-c1 .c1-hero-foot,
+  .o3-grid {
+    grid-template-columns: 1fr;
+  }
+}

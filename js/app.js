@@ -1,10 +1,10 @@
-// Alexey Ryzhiy — Full Bilingual Executive Portfolio (Obsidian & Paper · Systems Lattice)
+// Alexey Ryzhiy — Executive Portfolio (Obsidian Studio · Systems Lattice · English)
 // Routes:
-//   #about/en | #about/ru              — Compact Home (Hero + 6 Featured Cases + About & Recognition)
-//   #cases/en | #cases/ru              — 13 Full Cases + 13 Short Cards by 5 Business Domains + Sector Filter
-//   #ai/en    | #ai/ru                 — Applied AI Hub (Enterprise MCP flagship + 5 AI tracks + Principles)
-//   #recognition/en | #recognition/ru  — Rankings, Awards, Registered Software IP & Speaking
-//   #case/<id>/en | #case/<id>/ru      — Individual shareable STAR + Architecture Case Study page
+//   #about          — Compact Home (Hero + 6 Featured Cases + About & Recognition)
+//   #cases          — 13 Full Cases + 13 Short Cards by 5 Business Domains + Sector Filter
+//   #ai             — Applied AI Hub (Enterprise MCP flagship + 5 AI tracks + Principles)
+//   #recognition    — Rankings, Awards, Registered Software IP & Speaking
+//   #case/<id>      — Individual shareable STAR + Architecture Case Study page
 
 (function () {
   const D = window.PORTFOLIO_DATA;
@@ -13,16 +13,19 @@
   const state = {
     page: "about", // about | cases | ai | recognition | case
     caseId: "carrier-claims",
-    lang: "en", // en | ru (EN default per structure doc)
-    sectorFilter: "all"
+    lang: "en",
+    sectorFilter: "all",
+    modalCaseId: null
   };
 
   let activeHeroVisual = null;
+  let activeRevealObserver = null;
+  let activeScrollRevealCleanup = null;
 
   function t(obj) {
     if (!obj) return "";
     if (typeof obj === "string") return obj;
-    return obj[state.lang] || obj.en || "";
+    return obj.en || "";
   }
 
   function parseHash() {
@@ -32,30 +35,26 @@
     if (parts[0] === "case" && parts[1]) {
       state.page = "case";
       if (D.cases.some((c) => c.id === parts[1])) state.caseId = parts[1];
-      if (["en", "ru"].includes(parts[2])) state.lang = parts[2];
       return;
     }
     if (["about", "cases", "ai", "recognition"].includes(parts[0])) {
       state.page = parts[0];
-      if (["en", "ru"].includes(parts[1])) state.lang = parts[1];
       return;
     }
     // Graceful migration from old prototype hashes (#o1/home/en etc.)
     if (parts[1] === "case" && parts[2] && D.cases.some((c) => c.id === parts[2])) {
       state.page = "case";
       state.caseId = parts[2];
-      if (["en", "ru"].includes(parts[3])) state.lang = parts[3];
     } else if (["en", "ru"].includes(parts[2])) {
       state.page = "about";
-      state.lang = parts[2];
     }
   }
 
   function syncHash() {
     const next =
       state.page === "case"
-        ? `#case/${state.caseId}/${state.lang}`
-        : `#${state.page}/${state.lang}`;
+        ? `#case/${state.caseId}`
+        : `#${state.page}`;
     if (window.location.hash !== next) {
       try {
         history.replaceState(null, "", next);
@@ -92,6 +91,58 @@
       activeHeroVisual.destroy();
       activeHeroVisual = null;
     }
+    if (activeRevealObserver) {
+      activeRevealObserver.disconnect();
+      activeRevealObserver = null;
+    }
+    if (activeScrollRevealCleanup) {
+      activeScrollRevealCleanup();
+      activeScrollRevealCleanup = null;
+    }
+  }
+
+  function initCardReveals() {
+    const cards = Array.from(document.querySelectorAll(".reveal-card"));
+    if (!cards.length) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      cards.forEach((el) => el.classList.add("is-inview"));
+      return;
+    }
+
+    const revealIfVisible = () => {
+      const vh = window.innerHeight || 800;
+      cards.forEach((el) => {
+        if (el.classList.contains("is-inview")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh - 24 && rect.bottom > 0) {
+          el.classList.add("is-inview");
+        }
+      });
+    };
+
+    if (typeof IntersectionObserver !== "undefined") {
+      activeRevealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-inview");
+              activeRevealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
+      );
+      cards.forEach((el) => activeRevealObserver.observe(el));
+    }
+
+    window.addEventListener("scroll", revealIfVisible, { passive: true });
+    window.addEventListener("resize", revealIfVisible, { passive: true });
+    activeScrollRevealCleanup = () => {
+      window.removeEventListener("scroll", revealIfVisible);
+      window.removeEventListener("resize", revealIfVisible);
+    };
+    requestAnimationFrame(revealIfVisible);
   }
 
   function initVisual() {
@@ -100,6 +151,7 @@
     if (heroCanvas && window.HeroAbstraction) {
       activeHeroVisual = new window.HeroAbstraction(heroCanvas, "lattice");
     }
+    initCardReveals();
   }
 
   // Unified dark artwork helper: uses studio photo for Cases 1–6, obsidian+cobalt architectural cover for Cases 7–13
@@ -136,11 +188,6 @@
                 )
                 .join("")}
             </nav>
-            <div class="lang-switch" role="group" aria-label="Language">
-              <button class="${state.lang === "en" ? "is-active" : ""}" data-lang="en">EN</button>
-              <span>/</span>
-              <button class="${state.lang === "ru" ? "is-active" : ""}" data-lang="ru">RU</button>
-            </div>
           </div>
         </div>
       </header>
@@ -161,7 +208,6 @@
               <a href="mailto:alexeyr9@gmail.com">alexeyr9@gmail.com</a>
             </div>
           </div>
-          <div class="footer-nda">${t(D.ui.ndaNote)}</div>
         </div>
       </footer>
     `;
@@ -169,7 +215,7 @@
 
   function renderSpotlightCard(c, labelText) {
     return `
-      <button class="c1-spotlight case-card" data-open-case="${c.id}">
+      <button class="c1-spotlight case-card reveal-card" data-preview-case="${c.id}">
         <div class="c1-spotlight-media">
           ${renderCaseArtwork(c, true)}
           <div class="c1-spotlight-scrim"></div>
@@ -193,7 +239,7 @@
 
   function renderProjectCard(c, isWide = false) {
     return `
-      <button class="c1-card case-card ${isWide ? "c1-card--wide" : ""}" data-open-case="${c.id}">
+      <button class="c1-card case-card reveal-card ${isWide ? "c1-card--wide" : ""}" data-preview-case="${c.id}">
         <div class="c1-card-media">
           ${renderCaseArtwork(c, false)}
           <span class="c1-card-badge">${t(c.sector)}</span>
@@ -215,13 +261,39 @@
     `;
   }
 
+  function renderSplitProjectCard(c, index, total) {
+    const numStr = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    return `
+      <button class="split-project-card case-card reveal-card" data-preview-case="${c.id}">
+        <div class="spc-left">
+          <div class="spc-top">
+            <div class="spc-meta-row">
+              <span class="spc-idx num">[ ${numStr} ]</span>
+              <span class="spc-tag">${t(c.sector)}</span>
+            </div>
+            <h3>${t(c.title)}</h3>
+            <p class="spc-tagline">${t(c.tagline)}</p>
+          </div>
+          <div class="spc-foot">
+            <div>
+              <div class="spc-metric-val num">${c.heroMetric.value}</div>
+              <div class="spc-metric-sub">${t(c.heroMetric.unit)}</div>
+            </div>
+            <span class="spc-year num">${c.year} <span class="arrow">↗</span></span>
+          </div>
+        </div>
+        <div class="spc-right">
+          ${renderCaseArtwork(c, false)}
+        </div>
+      </button>
+    `;
+  }
+
   // =========================================================================
   // PAGE 1: ABOUT / HOME
   // =========================================================================
   function renderAboutPage() {
     const featured = D.cases.filter((c) => c.featured);
-    const flagship = featured[0];
-    const rest = featured.slice(1);
 
     return `
       ${renderHeader(false)}
@@ -272,10 +344,8 @@
             <button class="c1-all-link" data-nav="cases">${t(D.ui.viewAllProjects)} <span class="arrow">↗</span></button>
           </div>
 
-          ${renderSpotlightCard(flagship, t(D.ui.selectedProjectSingular))}
-
-          <div class="c1-grid">
-            ${rest.map((c, i) => renderProjectCard(c, i === rest.length - 1)).join("")}
+          <div class="split-projects-stack">
+            ${featured.map((c, i) => renderSplitProjectCard(c, i, featured.length)).join("")}
           </div>
         </div>
       </section>
@@ -354,8 +424,8 @@
 
             ${
               domFull.length
-                ? `<div class="catalog-full-grid">${domFull
-                    .map((c, i) => renderProjectCard(c, domFull.length % 2 === 1 && i === domFull.length - 1))
+                ? `<div class="split-projects-stack" style="margin-bottom:24px;">${domFull
+                    .map((c, i) => renderSplitProjectCard(c, i, domFull.length))
                     .join("")}</div>`
                 : ""
             }
@@ -395,7 +465,10 @@
       ${renderHeader(true)}
       <section class="page-banner">
         <div class="wrap">
-          <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(D.ui.catalogIntro.eyebrow)} ]</div>
+          <div class="c1-hero-eyebrow">
+            <span class="dot"></span>
+            <span>[ ${t(D.ui.catalogIntro.eyebrow)} ]</span>
+          </div>
           <h1>${t(D.ui.catalogIntro.title)}</h1>
           <p>${t(D.ui.catalogIntro.subtitle)}</p>
         </div>
@@ -436,14 +509,15 @@
     const aiCases = D.cases
       .filter((c) => c.appliedAi)
       .sort((a, b) => (a.aiOrder || 99) - (b.aiOrder || 99));
-    const mcpFlagship = aiCases[0];
-    const otherAi = aiCases.slice(1);
 
     return `
       ${renderHeader(true)}
       <section class="page-banner">
         <div class="wrap">
-          <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(D.ui.appliedAi.eyebrow)} ]</div>
+          <div class="c1-hero-eyebrow">
+            <span class="dot"></span>
+            <span>[ ${t(D.ui.appliedAi.eyebrow)} ]</span>
+          </div>
           <h1>${t(D.ui.appliedAi.title)}</h1>
           <p>${t(D.ui.appliedAi.subtitle)}</p>
         </div>
@@ -451,22 +525,13 @@
 
       <main class="ai-page-body">
         <div class="wrap">
-          ${renderSpotlightCard(mcpFlagship, t(D.ui.appliedAi.flagshipLabel))}
-
-          <div class="c1-section-head" style="margin-top:48px;">
-            <div>
-              <div class="eyebrow" style="color:var(--ink-muted-light);margin-bottom:8px;">[ 02 — 05 ]</div>
-              <h2>${t(D.ui.appliedAi.trackHeading)}</h2>
-            </div>
+          <div class="split-projects-stack">
+            ${aiCases.map((c, i) => renderSplitProjectCard(c, i, aiCases.length)).join("")}
           </div>
 
-          <div class="c1-grid">
-            ${otherAi.map((c) => renderProjectCard(c, false)).join("")}
-          </div>
-
-          <div class="c1-section-head" style="margin-top:56px;margin-bottom:20px;">
+          <div class="c1-section-head" style="margin-top:64px;margin-bottom:24px;">
             <div>
-              <div class="eyebrow" style="color:var(--cobalt);margin-bottom:8px;">[ GOVERNANCE ]</div>
+              <div class="eyebrow" style="color:var(--cobalt-bright);margin-bottom:8px;">[ GOVERNANCE ]</div>
               <h2>${t(D.ui.appliedAi.principlesHeading)}</h2>
             </div>
           </div>
@@ -499,7 +564,10 @@
       ${renderHeader(true)}
       <section class="page-banner">
         <div class="wrap">
-          <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(D.ui.recognition.eyebrow)} ]</div>
+          <div class="c1-hero-eyebrow">
+            <span class="dot"></span>
+            <span>[ ${t(D.ui.recognition.eyebrow)} ]</span>
+          </div>
           <h1>${t(D.ui.recognition.title)}</h1>
           <p>${t(D.ui.recognition.subtitle)}</p>
         </div>
@@ -574,57 +642,70 @@
   }
 
   // =========================================================================
-  // PAGE 5: INDIVIDUAL CASE STUDY (All 13 Full Cases)
+  // PAGE 5: INDIVIDUAL CASE STUDY (Unified Split Hero + 3 Hero-Style KPI Cards)
   // =========================================================================
   function renderCasePage() {
     const c = getActiveCase();
     const next = getNextCase(c.id);
+    const starOrder = ["situation", "task", "action", "result"];
 
     return `
       ${renderHeader(true)}
-      <section class="c1-case-hero">
-        ${
-          c.image
-            ? `<img class="c1-case-hero-bg" src="${c.image}" alt="${t(c.title)}" />`
-            : window.renderCatalogArtwork(c.id, state.lang, true)
-        }
-        <div class="c1-case-hero-scrim"></div>
-        <div class="wrap c1-case-hero-inner">
-          <button class="c1-back-btn" data-nav="cases">← ${t(D.ui.backToCases)}</button>
-          <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(c.group)} · ${t(c.sector)} ]</div>
-          <h1>${t(c.title)}</h1>
-          <p class="c1-case-summary">${t(c.tagline)}</p>
-          <div class="c1-case-meta-row">
-            <div><span>${t(D.ui.roleLabel)}</span>${t(c.role)}</div>
-            <div><span>${t(D.ui.periodLabel)}</span>${t(c.period)}</div>
-            <div><span>${t(D.ui.stageLabel)}</span>${t(c.stage)}</div>
-          </div>
-        </div>
-      </section>
+      <section class="case-split-hero">
+        <div class="wrap">
+          <button class="c1-back-btn case-back-mono" data-nav="cases">← [ ${t(D.ui.backToCases)} ]</button>
 
-      <section class="c1-case-kpis">
-        <div class="wrap c1-case-kpis-grid">
-          ${c.metrics
-            .map(
-              (m) => `
-              <div class="c1-kpi-cell">
-                <div class="c1-kpi-val num">${m.value}</div>
-                <div class="c1-kpi-lbl">${t(m.label)}</div>
+          <div class="case-split-grid">
+            <div class="case-split-text">
+              <div class="c1-hero-eyebrow">
+                <span class="dot"></span>
+                <span>[ ${t(c.group)} · ${t(c.sector)} ]</span>
               </div>
-            `
-            )
-            .join("")}
+              <h1>${t(c.title)}</h1>
+              <p class="case-split-summary">${t(c.tagline)}</p>
+              <div class="c1-case-meta-row">
+                <div><span>${t(D.ui.roleLabel)}</span>${t(c.role)}</div>
+                <div><span>${t(D.ui.periodLabel)}</span>${t(c.period)}</div>
+                <div><span>${t(D.ui.stageLabel)}</span>${t(c.stage)}</div>
+              </div>
+            </div>
+            <div class="case-split-media">
+              ${renderCaseArtwork(c, false)}
+            </div>
+          </div>
+
+          <div class="case-kpi-cards">
+            ${c.metrics
+              .map(
+                (m, i) => `
+                <div class="c1-stat-card">
+                  <div class="c1-stat-head">
+                    <span>0${i + 1}</span>
+                    <span>/0${c.metrics.length}</span>
+                  </div>
+                  <div>
+                    <div class="c1-stat-val num">${m.value}</div>
+                    <div class="c1-stat-lbl" style="margin-top:8px;">${t(m.label)}</div>
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
         </div>
       </section>
 
       <article class="c1-case-body">
         <div class="wrap">
           <div class="c1-star-list">
-            ${["situation", "task", "action", "result"]
+            ${starOrder
               .map(
-                (key) => `
+                (key, idx) => `
                 <div class="c1-star-row">
-                  <h3>${t(D.ui.starTitles[key])}</h3>
+                  <div>
+                    <div class="eyebrow" style="color:var(--cobalt-bright);margin-bottom:6px;">[ 0${idx + 1} ]</div>
+                    <h3>${t(D.ui.starTitles[key])}</h3>
+                  </div>
                   <p>${t(c.star[key])}</p>
                 </div>
               `
@@ -633,7 +714,7 @@
           </div>
 
           <div class="c1-takeaway">
-            <div class="eyebrow">[ ${t(D.ui.execTakeaway)} ]</div>
+            <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(D.ui.execTakeaway)} ]</div>
             <p>${t(c.takeaway)}</p>
           </div>
 
@@ -659,11 +740,11 @@
 
           <div class="nda-bar c1-boundaries">
             <strong>${t(D.ui.boundariesTitle)}</strong>
-            <div>${t(c.boundaries)} ${t(D.ui.ndaNote)}</div>
+            <div>${t(c.boundaries)}</div>
           </div>
 
           <div class="c1-next-bar">
-            <button class="c1-back-btn" style="color:var(--ink-muted-light);margin:0;" data-nav="cases">← ${t(D.ui.backToCases)}</button>
+            <button class="c1-back-btn case-back-mono" style="margin:0;" data-nav="cases">← [ ${t(D.ui.backToCases)} ]</button>
             <button class="c1-next-btn" data-open-case="${next.id}">
               <span>${t(D.ui.nextCase)}: ${t(next.shortTitle)}</span>
               <span class="arrow">↗</span>
@@ -675,9 +756,85 @@
     `;
   }
 
+  function renderProjectModal() {
+    let backdrop = document.getElementById("project-modal-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "project-modal-backdrop";
+      backdrop.className = "project-modal-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      document.body.appendChild(backdrop);
+    }
+
+    if (!state.modalCaseId) {
+      backdrop.classList.remove("is-open");
+      document.body.style.overflow = "";
+      return;
+    }
+
+    const c = D.cases.find((item) => item.id === state.modalCaseId);
+    if (!c) return;
+    const idx = D.cases.findIndex((item) => item.id === c.id);
+    const prevId = D.cases[(idx - 1 + D.cases.length) % D.cases.length].id;
+    const nextId = D.cases[(idx + 1) % D.cases.length].id;
+    const isRu = state.lang === "ru";
+
+    backdrop.classList.remove("is-open");
+    backdrop.innerHTML = `
+      <div class="project-modal" data-modal-box="1">
+        <button class="pm-close" data-close-modal="1" aria-label="Close">×</button>
+        <div class="pm-media">
+          ${renderCaseArtwork(c, false)}
+        </div>
+        <div class="pm-body">
+          <div class="pm-header">
+            <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(c.group)} · ${c.year} ]</div>
+            <h2>${t(c.title)}</h2>
+            <p class="pm-tagline">${t(c.tagline)}</p>
+          </div>
+          <div class="pm-details">
+            <div class="pm-kpis">
+              ${c.metrics
+                .map(
+                  (m) => `
+                  <div class="pm-kpi">
+                    <strong class="num">${m.value}</strong>
+                    <span>${t(m.label)}</span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+            <div class="pm-result">${t(c.star.result)}</div>
+            <div class="pm-actions">
+              <div class="pm-nav-btns">
+                <button class="pm-nav-btn" data-preview-case="${prevId}" aria-label="Previous project">←</button>
+                <button class="pm-nav-btn" data-preview-case="${nextId}" aria-label="Next project">→</button>
+              </div>
+              <button class="pill-btn pill-btn--light" data-open-case="${c.id}">
+                ${isRu ? "Открыть полный кейс и схему" : "Open full STAR & architecture"} <span class="arrow">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.style.overflow = "hidden";
+    // Trigger staged entrance (Photo -> Title -> Details) on next frame
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+      });
+    });
+  }
+
   function render(scrollTop = false) {
     document.documentElement.lang = state.lang;
     document.body.className = "theme-c1 theme-dark theme-d1 is-production";
+    state.modalCaseId = null;
+    renderProjectModal();
     syncHash();
     updateDocumentTitle();
 
@@ -701,10 +858,23 @@
   }
 
   document.addEventListener("click", (e) => {
-    const langBtn = e.target.closest("[data-lang]");
-    if (langBtn) {
-      state.lang = langBtn.getAttribute("data-lang");
-      render(false);
+    const closeBtn = e.target.closest("[data-close-modal]");
+    if (closeBtn) {
+      state.modalCaseId = null;
+      renderProjectModal();
+      return;
+    }
+
+    if (e.target && e.target.id === "project-modal-backdrop") {
+      state.modalCaseId = null;
+      renderProjectModal();
+      return;
+    }
+
+    const previewBtn = e.target.closest("[data-preview-case]");
+    if (previewBtn) {
+      state.modalCaseId = previewBtn.getAttribute("data-preview-case");
+      renderProjectModal();
       return;
     }
 
@@ -728,6 +898,19 @@
       state.sectorFilter = filterBtn.getAttribute("data-filter");
       render(false);
       return;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!state.modalCaseId) return;
+    if (e.key === "Escape") {
+      state.modalCaseId = null;
+      renderProjectModal();
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const idx = D.cases.findIndex((item) => item.id === state.modalCaseId);
+      const delta = e.key === "ArrowRight" ? 1 : -1;
+      state.modalCaseId = D.cases[(idx + delta + D.cases.length) % D.cases.length].id;
+      renderProjectModal();
     }
   });
 

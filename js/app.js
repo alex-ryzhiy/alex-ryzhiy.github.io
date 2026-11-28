@@ -18,6 +18,7 @@
   };
 
   let activeHeroVisual = null;
+  let activeScrollCleanup = null;
 
   function t(obj) {
     if (!obj) return "";
@@ -92,6 +93,10 @@
       activeHeroVisual.destroy();
       activeHeroVisual = null;
     }
+    if (activeScrollCleanup) {
+      activeScrollCleanup();
+      activeScrollCleanup = null;
+    }
   }
 
   function initVisual() {
@@ -99,6 +104,26 @@
     const heroCanvas = document.querySelector("canvas[data-abstraction]");
     if (heroCanvas && window.HeroAbstraction) {
       activeHeroVisual = new window.HeroAbstraction(heroCanvas, "lattice");
+    }
+
+    const cueEl = document.querySelector(".hero-scroll-cue");
+    const sheetEl = document.querySelector(".hero-reveal-sheet");
+    if (cueEl || sheetEl) {
+      const onScroll = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (cueEl) {
+          cueEl.classList.toggle("is-hidden", y > 48);
+        }
+        if (sheetEl) {
+          const rect = sheetEl.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            sheetEl.classList.add("is-revealed");
+          }
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      activeScrollCleanup = () => window.removeEventListener("scroll", onScroll);
     }
   }
 
@@ -223,41 +248,52 @@
     const flagship = featured[0];
     const rest = featured.slice(1);
 
+    const cueText = state.lang === "ru" ? "Прокрутите вниз" : "Scroll to explore";
+
     return `
       ${renderHeader(false)}
-      <section class="wave-hero c1-hero">
-        <canvas class="wave-canvas" data-abstraction="lattice"></canvas>
-        <div class="wrap wave-hero-content c1-hero-inner">
-          <div class="c1-hero-top">
-            <div class="c1-hero-eyebrow">
-              <span class="dot"></span>
-              <span>[ ${t(D.hero.eyebrow)} ]</span>
-            </div>
-            <h1>${t(D.hero.title)}</h1>
-            <p class="c1-hero-sub">${t(D.hero.subtitle)}</p>
-            <div class="c1-hero-actions">
-              <button class="pill-btn pill-btn--light" data-nav="cases">${t(D.hero.cta)}</button>
-              <button class="pill-btn pill-btn--ghost" data-nav="ai">${t(D.hero.secondaryCta)} <span class="arrow">↗</span></button>
-            </div>
-          </div>
+      <section class="hero-stage-wrap">
+        <div class="hero-canvas-stage">
+          <canvas class="wave-canvas" data-abstraction="lattice"></canvas>
+          <button class="hero-scroll-cue" data-scroll-hero="1" aria-label="${cueText}">
+            <span>[ ${cueText} ]</span>
+            <span class="cue-arrow">↓</span>
+          </button>
+        </div>
 
-          <div class="c1-hero-foot">
-            ${D.scaleStrip
-              .map(
-                (s, i) => `
-                <div class="c1-stat-card">
-                  <div class="c1-stat-head">
-                    <span>0${i + 1}</span>
-                    <span>/0${D.scaleStrip.length}</span>
+        <div class="hero-reveal-sheet" id="hero-title-anchor">
+          <div class="wrap hero-reveal-inner">
+            <div class="c1-hero-top">
+              <div class="c1-hero-eyebrow">
+                <span class="dot"></span>
+                <span>[ ${t(D.hero.eyebrow)} ]</span>
+              </div>
+              <h1>${t(D.hero.title)}</h1>
+              <p class="c1-hero-sub">${t(D.hero.subtitle)}</p>
+              <div class="c1-hero-actions">
+                <button class="pill-btn pill-btn--light" data-nav="cases">${t(D.hero.cta)}</button>
+                <button class="pill-btn pill-btn--ghost" data-nav="ai">${t(D.hero.secondaryCta)} <span class="arrow">↗</span></button>
+              </div>
+            </div>
+
+            <div class="c1-hero-foot">
+              ${D.scaleStrip
+                .map(
+                  (s, i) => `
+                  <div class="c1-stat-card">
+                    <div class="c1-stat-head">
+                      <span>0${i + 1}</span>
+                      <span>/0${D.scaleStrip.length}</span>
+                    </div>
+                    <div>
+                      <div class="c1-stat-val num">${s.value}</div>
+                      <div class="c1-stat-lbl" style="margin-top:8px;">${t(s)}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div class="c1-stat-val num">${s.value}</div>
-                    <div class="c1-stat-lbl" style="margin-top:8px;">${t(s)}</div>
-                  </div>
-                </div>
-              `
-              )
-              .join("")}
+                `
+                )
+                .join("")}
+            </div>
           </div>
         </div>
       </section>
@@ -701,6 +737,13 @@
   }
 
   document.addEventListener("click", (e) => {
+    const scrollHeroBtn = e.target.closest("[data-scroll-hero]");
+    if (scrollHeroBtn) {
+      const target = document.getElementById("hero-title-anchor");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     const langBtn = e.target.closest("[data-lang]");
     if (langBtn) {
       state.lang = langBtn.getAttribute("data-lang");

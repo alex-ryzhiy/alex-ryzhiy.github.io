@@ -298,141 +298,30 @@ body.site-o2 .c1-card--wide .c1-card-media {
   }
 }
 
-/* ============================================================
-   FULL-SCREEN 3D SYSTEMS LATTICE ENTRANCE + RISING TITLE SHEET
-   Screen 1: Full-screen centered 3D figure
-   Scroll: Title, thesis, CTAs & 3 scale cards smoothly rise from below
-   ============================================================ */
-.hero-stage-wrap {
-  position: relative;
-  background: #000000;
-  overflow: clip;
-}
-
-.hero-canvas-stage {
-  position: sticky;
-  top: 70px;
-  height: calc(100vh - 70px);
-  height: calc(100svh - 70px);
-  min-height: 460px;
-  width: 100%;
-  background: #000000;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.hero-canvas-stage .wave-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hero-scroll-cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(24px, 4.5vh, 44px);
-  transform: translateX(-50%);
-  z-index: 3;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(244, 245, 247, 0.62);
-  padding: 10px 18px;
-  transition: opacity 0.35s ease, color 0.2s ease, transform 0.35s ease;
-}
-
-.hero-scroll-cue:hover {
-  color: #ffffff;
-}
-
-.hero-scroll-cue.is-hidden {
-  opacity: 0;
-  transform: translate(-50%, 10px);
-  pointer-events: none;
-}
-
-.hero-scroll-cue .cue-arrow {
-  font-size: 0.95rem;
-  color: var(--cobalt-bright);
-  animation: cueFloat 2.1s ease-in-out infinite;
-}
-
-@keyframes cueFloat {
-  0%, 100% { transform: translateY(0); opacity: 0.65; }
-  50% { transform: translateY(5px); opacity: 1; }
-}
-
-/* Rising Title Sheet sliding smoothly up over the sticky 3D figure */
-.hero-reveal-sheet {
-  position: relative;
-  z-index: 2;
-  margin-top: -10vh;
-  padding-top: clamp(96px, 14vh, 150px);
-  padding-bottom: clamp(56px, 8vh, 96px);
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.78) 20%,
-    rgba(0, 0, 0, 0.96) 38%,
-    #000000 54%
-  );
-}
-
-.hero-reveal-inner {
-  opacity: 0.98;
-  transform: translateY(28px);
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
-}
-
-.hero-reveal-sheet.is-revealed .hero-reveal-inner {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-reveal-sheet .c1-hero-top {
-  max-width: 740px;
-}
-
-.hero-reveal-sheet h1 {
-  font-size: clamp(2.85rem, 6vw, 5.2rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: var(--h1-track);
-  color: #f4f5f7;
-  margin-bottom: 22px;
-}
-
-.hero-reveal-sheet .c1-hero-sub {
-  font-size: clamp(1rem, 1.2vw, 1.14rem);
-  line-height: 1.66;
-  letter-spacing: var(--body-track);
-  color: rgba(244, 244, 240, 0.72);
-  max-width: 54ch;
-  margin-bottom: 34px;
-}
-
-@media (max-width: 720px) {
-  .hero-canvas-stage {
-    top: 96px;
-    height: calc(100vh - 96px);
-    height: calc(100svh - 96px);
-    min-height: 420px;
+/* Mobile Hero: show the 3D Systems Lattice abstraction FIRST in its own clean stage, then headline & content below */
+@media (max-width: 880px) {
+  body.theme-c1 .c1-hero {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
   }
 
-  .hero-reveal-sheet {
-    margin-top: -8vh;
-    padding-top: 72px;
-    padding-bottom: 48px;
+  body.theme-c1 .c1-hero .wave-canvas {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(250px, 66vw, 340px);
+    flex-shrink: 0;
+    display: block;
+  }
+
+  body.theme-c1 .c1-hero-inner {
+    min-height: auto;
+    padding-top: 8px;
+    padding-bottom: 40px;
   }
 
   body.theme-c1 .c1-hero-foot {
-    margin-top: 34px;
+    margin-top: 32px;
   }
 }

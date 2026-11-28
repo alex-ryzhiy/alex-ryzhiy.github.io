@@ -190,14 +190,14 @@ class HeroAbstraction {
     this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.04;
 
     const isWide = w > 880;
-    const cx = w * 0.5;
-    const cy = h * 0.47;
-    const scale = isWide ? Math.min(w * 0.235, h * 0.39) : Math.min(w * 0.39, h * 0.34);
+    const cx = isWide ? w * 0.74 : w * 0.5;
+    const cy = isWide ? h * 0.45 : h * 0.5;
+    const scale = isWide ? Math.min(w * 0.215, h * 0.37) : Math.min(w * 0.36, h * 0.43);
 
-    // Subtle dark ambient halo behind full-screen centered sculpture
-    const bgGlow = ctx.createRadialGradient(cx, cy - scale * 0.14, scale * 0.06, cx, cy, scale * 1.65);
-    bgGlow.addColorStop(0, "rgba(180, 210, 255, 0.085)");
-    bgGlow.addColorStop(0.5, "rgba(96, 145, 235, 0.028)");
+    // Subtle dark ambient halo behind sculpture
+    const bgGlow = ctx.createRadialGradient(cx - scale * 0.18, cy - scale * 0.2, scale * 0.06, cx, cy, scale * 1.55);
+    bgGlow.addColorStop(0, "rgba(210, 224, 255, 0.065)");
+    bgGlow.addColorStop(0.55, "rgba(120, 145, 200, 0.022)");
     bgGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = bgGlow;
     ctx.fillRect(0, 0, w, h);

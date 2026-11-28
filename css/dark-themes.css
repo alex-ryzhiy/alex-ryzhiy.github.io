@@ -375,3 +375,659 @@ body.theme-dark .pill-btn--dark:hover {
     display: none;
   }
 }
+
+/* ============================================================
+   POP-UP PROJECT RHYTHM (Scroll Pop-Up + Quick-View Modal Window)
+   No glints — crisp spring pop: Photo first -> Title -> Metrics
+   ============================================================ */
+.reveal-card {
+  --card-delay: 0ms;
+  will-change: transform, opacity;
+}
+
+/* Stage 1: Photo window pops up crisply first */
+.reveal-card .c1-spotlight-media,
+.reveal-card .c1-card-media {
+  position: relative;
+  opacity: 0;
+  transform: translateY(64px) scale(0.91);
+  transition:
+    opacity 0.48s ease-out var(--card-delay),
+    transform 0.66s cubic-bezier(0.22, 1.14, 0.36, 1) var(--card-delay);
+}
+
+.reveal-card .c1-spotlight-media img,
+.reveal-card .c1-card-media img {
+  transform: scale(1.06);
+  transition:
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay),
+    filter 0.3s ease;
+}
+
+/* Stage 2: Title & description pop up right after the photo */
+.reveal-card .c1-spotlight-overlay,
+.reveal-card .c1-card-body > div:first-child {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.45s ease-out calc(var(--card-delay) + 250ms),
+    transform 0.58s cubic-bezier(0.22, 1.1, 0.36, 1) calc(var(--card-delay) + 250ms);
+}
+
+/* Stage 3: Key Metric & Year pop in right after the title */
+.reveal-card .c1-metric-strip,
+.reveal-card .c1-card-foot {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.42s ease-out calc(var(--card-delay) + 390ms),
+    transform 0.52s cubic-bezier(0.22, 1.08, 0.36, 1) calc(var(--card-delay) + 390ms);
+}
+
+.reveal-card .c1-card-badge {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.94);
+  transition:
+    opacity 0.38s ease calc(var(--card-delay) + 170ms),
+    transform 0.46s cubic-bezier(0.22, 1.1, 0.36, 1) calc(var(--card-delay) + 170ms);
+}
+
+/* Triggered In-View State */
+.reveal-card.is-inview .c1-spotlight-media,
+.reveal-card.is-inview .c1-card-media {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-card.is-inview .c1-spotlight-media img,
+.reveal-card.is-inview .c1-card-media img {
+  transform: scale(1);
+}
+
+.reveal-card.is-inview:hover .c1-spotlight-media img,
+.reveal-card.is-inview:hover .c1-card-media img {
+  transform: scale(1.035);
+}
+
+.reveal-card.is-inview .c1-spotlight-overlay,
+.reveal-card.is-inview .c1-card-body > div:first-child,
+.reveal-card.is-inview .c1-metric-strip,
+.reveal-card.is-inview .c1-card-foot,
+.reveal-card.is-inview .c1-card-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (min-width: 901px) {
+  .c1-grid .c1-card:not(.c1-card--wide):nth-child(2n) {
+    --card-delay: 140ms;
+  }
+}
+
+/* ============================================================
+   INTERACTIVE PROJECT POP-UP MODAL WINDOW (Photo -> Title -> Details)
+   ============================================================ */
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 36px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.project-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-modal {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: #080a0f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(96, 165, 250, 0.14);
+  color: #f4f5f7;
+  transform: translateY(34px) scale(0.94);
+  opacity: 0;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1.1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.project-modal-backdrop.is-open .project-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.pm-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(5, 7, 12, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.pm-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.06);
+}
+
+/* Modal Beat 1: Photo pops first */
+.pm-media {
+  position: relative;
+  aspect-ratio: 16 / 8.5;
+  background: #020306;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition:
+    opacity 0.38s ease 0.04s,
+    transform 0.52s cubic-bezier(0.22, 1.12, 0.36, 1) 0.04s;
+}
+
+.pm-media img,
+.pm-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-modal-backdrop.is-open .pm-media {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.pm-body {
+  padding: clamp(22px, 3.2vw, 36px);
+}
+
+/* Modal Beat 2: Title & Tagline pop up right after photo */
+.pm-header {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.42s ease 0.2s,
+    transform 0.5s cubic-bezier(0.22, 1.08, 0.36, 1) 0.2s;
+}
+
+.project-modal-backdrop.is-open .pm-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pm-header h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: #ffffff;
+  margin: 10px 0 10px;
+}
+
+.pm-tagline {
+  font-size: 0.98rem;
+  color: rgba(244, 245, 247, 0.76);
+  line-height: 1.56;
+  max-width: 62ch;
+}
+
+/* Modal Beat 3: Metrics + Result + Actions pop in */
+.pm-details {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.42s ease 0.33s,
+    transform 0.48s cubic-bezier(0.22, 1.06, 0.36, 1) 0.33s;
+}
+
+.project-modal-backdrop.is-open .pm-details {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pm-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.pm-kpi {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.pm-kpi strong {
+  display: block;
+  font-size: clamp(1.18rem, 2vw, 1.48rem);
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.pm-kpi span {
+  display: block;
+  font-size: 0.78rem;
+  color: #98a1b3;
+  margin-top: 5px;
+  line-height: 1.35;
+}
+
+.pm-result {
+  font-size: 0.92rem;
+  color: rgba(244, 245, 247, 0.82);
+  line-height: 1.6;
+  padding: 14px 18px;
+  background: rgba(59, 130, 246, 0.08);
+  border-left: 2.5px solid #60a5fa;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 24px;
+}
+
+.pm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.pm-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.pm-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.pm-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 680px) {
+  .pm-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   DESKTOP SPLIT PROJECTS (Left: Title & Metric · Right: Photo)
+   + MOBILE VERTICAL STACK & BOTTOM-SHEET MODAL
+   ============================================================ */
+.split-projects-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.split-project-card {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease;
+}
+
+.split-project-card:hover {
+  border-color: var(--d-hover-border);
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+.spc-left {
+  padding: clamp(26px, 3.4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.spc-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.spc-idx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--cobalt-bright);
+}
+
+.spc-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--d-muted);
+  border: 1px solid var(--d-line);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+
+.spc-left h3 {
+  font-size: clamp(1.5rem, 2.35vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.spc-tagline {
+  font-size: 0.95rem;
+  color: var(--d-muted);
+  line-height: 1.58;
+  max-width: 44ch;
+}
+
+.spc-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--d-line);
+}
+
+.spc-metric-val {
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.spc-metric-sub {
+  font-size: 0.82rem;
+  color: var(--d-muted);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.spc-year {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--cobalt-bright);
+  white-space: nowrap;
+}
+
+.spc-right {
+  position: relative;
+  min-height: 310px;
+  background: #020306;
+  border-left: 1px solid var(--d-line);
+  overflow: hidden;
+}
+
+.spc-right img,
+.spc-right svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.84) contrast(1.03) brightness(1.03);
+}
+
+/* Choreographed Pop-Up Rhythm on Split Cards (Desktop & Mobile):
+   Beat 0 (0ms): Entire card frame & Photo pop up crisply!
+   Beat 1 (+240ms): Title & Summary pop up right after the photo!
+   Beat 2 (+380ms): Metric & Year lock in! */
+.split-project-card.reveal-card {
+  opacity: 0;
+  transform: translateY(56px) scale(0.94);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.64s cubic-bezier(0.22, 1.12, 0.36, 1),
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.split-project-card.reveal-card .spc-right {
+  opacity: 0;
+  transform: translateY(34px) scale(0.92);
+  transition:
+    opacity 0.46s ease-out 40ms,
+    transform 0.64s cubic-bezier(0.22, 1.14, 0.36, 1) 40ms;
+}
+
+.split-project-card.reveal-card .spc-right img {
+  transform: scale(1.08);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 40ms;
+}
+
+.split-project-card.reveal-card .spc-top {
+  opacity: 0;
+  transform: translateX(-20px) translateY(20px);
+  transition:
+    opacity 0.46s ease-out 240ms,
+    transform 0.58s cubic-bezier(0.22, 1.08, 0.36, 1) 240ms;
+}
+
+.split-project-card.reveal-card .spc-foot {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.42s ease-out 380ms,
+    transform 0.52s cubic-bezier(0.22, 1.08, 0.36, 1) 380ms;
+}
+
+.split-project-card.reveal-card.is-inview {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.split-project-card.reveal-card.is-inview:hover {
+  transform: translateY(-2px) scale(1);
+}
+
+.split-project-card.reveal-card.is-inview .spc-right {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.split-project-card.reveal-card.is-inview .spc-right img {
+  transform: scale(1);
+}
+
+.split-project-card.reveal-card.is-inview:hover .spc-right img {
+  transform: scale(1.035);
+}
+
+.split-project-card.reveal-card.is-inview .spc-top,
+.split-project-card.reveal-card.is-inview .spc-foot {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Mobile Layout (<= 860px): Photo cleanly ON TOP -> Text BELOW + Native Bottom-Sheet Pop-Up */
+@media (max-width: 860px) {
+  .split-project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .spc-right {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 9.5;
+    border-left: none;
+    border-bottom: 1px solid var(--d-line);
+  }
+
+  .spc-left {
+    padding: 20px 20px 22px;
+    gap: 18px;
+  }
+
+  .split-project-card.reveal-card .spc-top {
+    transform: translateY(24px);
+  }
+
+  /* Native iOS-style Bottom-Sheet Pop-Up on mobile */
+  .project-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .project-modal {
+    max-width: 100%;
+    max-height: 90svh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+    transform: translateY(100%);
+  }
+
+  .project-modal-backdrop.is-open .project-modal {
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   UNIFIED SPLIT CASE STUDY HERO (Matches Home Split + 3 KPI Cards)
+   ============================================================ */
+.case-split-hero {
+  background: #000000;
+  padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 5vw, 60px);
+}
+
+.case-back-mono {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 247, 0.62);
+  margin-bottom: 28px;
+}
+
+.case-back-mono:hover {
+  color: #ffffff;
+}
+
+.case-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+
+.case-split-text h1 {
+  font-size: clamp(2.15rem, 4vw, 3.55rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: var(--h1-track);
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.case-split-summary {
+  font-size: clamp(0.98rem, 1.18vw, 1.1rem);
+  line-height: 1.64;
+  color: rgba(244, 245, 247, 0.72);
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+
+.case-split-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #030408;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.case-split-media img,
+.case-split-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.84) contrast(1.03) brightness(1.03);
+}
+
+.case-kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+@media (max-width: 860px) {
+  .case-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .case-split-media {
+    order: -1;
+  }
+  .case-kpi-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-project-card.reveal-card,
+  .split-project-card.reveal-card .spc-right,
+  .split-project-card.reveal-card .spc-top,
+  .split-project-card.reveal-card .spc-foot,
+  .reveal-card .c1-spotlight-media,
+  .reveal-card .c1-card-media,
+  .reveal-card .c1-spotlight-overlay,
+  .reveal-card .c1-card-body > div:first-child,
+  .reveal-card .c1-metric-strip,
+  .reveal-card .c1-card-foot,
+  .reveal-card .c1-card-badge,
+  .project-modal,
+  .pm-media,
+  .pm-header,
+  .pm-details {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

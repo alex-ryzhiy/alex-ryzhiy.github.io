@@ -297,3 +297,31 @@ body.site-o2 .c1-card--wide .c1-card-media {
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile Hero: show the 3D Systems Lattice abstraction FIRST in its own clean stage, then headline & content below */
+@media (max-width: 880px) {
+  body.theme-c1 .c1-hero {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.theme-c1 .c1-hero .wave-canvas {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(250px, 66vw, 340px);
+    flex-shrink: 0;
+    display: block;
+  }
+
+  body.theme-c1 .c1-hero-inner {
+    min-height: auto;
+    padding-top: 8px;
+    padding-bottom: 40px;
+  }
+
+  body.theme-c1 .c1-hero-foot {
+    margin-top: 32px;
+  }
+}

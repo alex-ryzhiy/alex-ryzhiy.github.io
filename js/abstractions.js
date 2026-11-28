@@ -190,14 +190,14 @@ class HeroAbstraction {
     this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.04;
 
     const isWide = w > 880;
-    const cx = isWide ? w * 0.74 : w * 0.52;
-    const cy = isWide ? h * 0.45 : h * 0.42;
-    const scale = isWide ? Math.min(w * 0.215, h * 0.37) : Math.min(w * 0.36, h * 0.28);
+    const cx = isWide ? w * 0.74 : w * 0.5;
+    const cy = isWide ? h * 0.45 : h * 0.5;
+    const scale = isWide ? Math.min(w * 0.215, h * 0.37) : Math.min(w * 0.36, h * 0.43);
 
     // Subtle dark ambient halo behind sculpture
-    const bgGlow = ctx.createRadialGradient(cx - scale * 0.22, cy - scale * 0.25, scale * 0.06, cx, cy, scale * 1.55);
-    bgGlow.addColorStop(0, "rgba(210, 224, 255, 0.055)");
-    bgGlow.addColorStop(0.55, "rgba(120, 145, 200, 0.018)");
+    const bgGlow = ctx.createRadialGradient(cx - scale * 0.18, cy - scale * 0.2, scale * 0.06, cx, cy, scale * 1.55);
+    bgGlow.addColorStop(0, "rgba(210, 224, 255, 0.065)");
+    bgGlow.addColorStop(0.55, "rgba(120, 145, 200, 0.022)");
     bgGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
     ctx.fillStyle = bgGlow;
     ctx.fillRect(0, 0, w, h);
@@ -208,15 +208,6 @@ class HeroAbstraction {
       this.drawManifold(ctx, cx, cy, scale, t);
     } else {
       this.drawLattice(ctx, cx, cy, scale, t);
-    }
-
-    // Soft left protection so text always stays ultra-crisp on narrow viewports
-    if (!isWide) {
-      const mask = ctx.createLinearGradient(0, 0, 0, h);
-      mask.addColorStop(0, "rgba(0,0,0,0.45)");
-      mask.addColorStop(1, "rgba(0,0,0,0.75)");
-      ctx.fillStyle = mask;
-      ctx.fillRect(0, 0, w, h);
     }
   }
 

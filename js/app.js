@@ -158,7 +158,6 @@
             <div class="footer-links">
               <a href="https://www.linkedin.com/in/alexey-ryzhiy/" target="_blank" rel="noopener">LinkedIn ↗</a>
               <a href="https://github.com/alex-ryzhiy" target="_blank" rel="noopener">GitHub ↗</a>
-              <a href="mailto:alexeyr9@gmail.com">alexeyr9@gmail.com</a>
             </div>
           </div>
           <div class="footer-nda">${t(D.ui.ndaNote)}</div>

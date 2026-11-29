@@ -65,9 +65,9 @@ window.renderCaseDiagram = function renderCaseDiagram(caseId, lang, theme = "dar
     return `
       <svg class="arch-svg" viewBox="0 0 920 230" role="img" aria-label="${isRu ? "Архитектура MCP-платформы" : "Enterprise MCP Platform Architecture"}">
         ${arrowDef}
-        ${box(16, 78, 165, 70, isRu ? "ИИ-клиенты" : "AI Clients", isRu ? "Аналитика, IDE, чаты" : "Analytics, IDE, assistants", false)}
-        ${line(181, 113, 212, 113, true)}
-        ${box(216, 64, 198, 98, isRu ? "Контур безопасности" : "Auth & Policy Gate", isRu ? "OAuth/PKCE · JWT · TOTP" : "OAuth/PKCE · JWT · TOTP", true)}
+        ${box(16, 78, 190, 70, isRu ? "ИИ-клиенты" : "AI Clients", isRu ? "Аналитика, IDE, чаты" : "Analytics, IDE, assistants", false)}
+        ${line(206, 113, 232, 113, true)}
+        ${box(236, 64, 178, 98, isRu ? "Контур безопасности" : "Auth & Policy Gate", isRu ? "OAuth/PKCE · JWT · TOTP" : "OAuth/PKCE · JWT · TOTP", true)}
         ${line(414, 113, 446, 113, true)}
         ${box(450, 64, 192, 98, isRu ? "3 MCP-сервера" : "3 MCP Resource Servers", isRu ? "FastMCP · scoped tools" : "FastMCP · scoped read tools", false)}
         ${line(642, 86, 686, 44, true)}

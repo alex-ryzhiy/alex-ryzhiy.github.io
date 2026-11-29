@@ -406,6 +406,26 @@
   white-space: nowrap;
 }
 
+.additional-certs {
+  margin-top: 28px;
+}
+
+.additional-certs h3 {
+  margin-bottom: 4px;
+}
+
+.additional-cert-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+  margin: 16px 0 0;
+  padding-inline-start: 1.25em;
+}
+
+.additional-cert-list span {
+  display: block;
+}
+
 /* Talks & Credentials Grid */
 .talks-grid {
   display: grid;
@@ -457,6 +477,7 @@ body.is-production {
   .catalog-full-grid,
   .ai-principles-grid,
   .recog-cards,
+  .additional-cert-list,
   .talks-grid {
     grid-template-columns: 1fr;
   }

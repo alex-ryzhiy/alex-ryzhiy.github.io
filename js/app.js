@@ -616,6 +616,18 @@
                 )
                 .join("")}
             </div>
+            <div class="additional-certs">
+              <h3>${t(D.ui.recognition.additionalIpTitle)}</h3>
+              <p class="cert-role">${t(D.ui.recognition.additionalIpContext)}</p>
+              <ul class="additional-cert-list">
+                ${R.additionalCertificates.map((cert) => `
+                  <li>
+                    <span class="cert-title">${t(cert.title)}</span>
+                    <span class="cert-num num">${cert.numbers}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </div>
           </section>
 
           <section class="recog-section">

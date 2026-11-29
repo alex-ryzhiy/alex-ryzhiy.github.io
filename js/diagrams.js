@@ -19,15 +19,22 @@ window.renderCaseDiagram = function renderCaseDiagram(caseId, lang, theme = "dar
       </marker>
     </defs>`;
 
-  const box = (x, y, w, h, title, sub, highlight = false) => `
+  const box = (x, y, w, h, title, sub, highlight = false) => {
+    const multiline = Array.isArray(sub);
+    const subLabel = multiline
+      ? sub.map((line, index) => `<tspan x="${x + 14}" dy="${index === 0 ? 0 : 13}">${line}</tspan>`).join("\n")
+      : sub;
+
+    return `
     <g>
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"
         fill="${highlight ? accentSoft : cardBg}"
         stroke="${highlight ? accentStroke : border}"
         stroke-width="${highlight ? 1.5 : 1}"/>
       <text x="${x + 14}" y="${y + 26}" fill="${fg}" font-size="12.5" font-weight="600" font-family="Onest, -apple-system, sans-serif">${title}</text>
-      ${sub ? `<text x="${x + 14}" y="${y + 45}" fill="${highlight ? accentStroke : muted}" font-size="10.2" font-family="IBM Plex Mono, monospace">${sub}</text>` : ""}
+      ${subLabel ? `<text x="${x + 14}" y="${y + (multiline ? 42 : 45)}" fill="${highlight ? accentStroke : muted}" font-size="10.2" font-family="IBM Plex Mono, monospace">${subLabel}</text>` : ""}
     </g>`;
+  };
 
   const line = (x1, y1, x2, y2, primary = true, dashed = false) => `
     <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
@@ -47,7 +54,7 @@ window.renderCaseDiagram = function renderCaseDiagram(caseId, lang, theme = "dar
 
         ${box(16, 114, 152, 66, isRu ? "1. Заявка" : "1. Support ticket", isRu ? "Почта, портал, чат" : "Email, portal, chat", false)}
         ${line(168, 147, 194, 147, true)}
-        ${box(198, 114, 176, 66, isRu ? "2. LLM-разбор" : "2. Cleanup & classify", isRu ? "Нормализация + 5 полей" : "Text cleanup & type/priority", false)}
+        ${box(198, 114, 176, 66, isRu ? "2. LLM-разбор" : "2. Cleanup & classify", isRu ? "Нормализация + 5 полей" : ["Text cleanup &amp;", "type/priority"], false)}
         ${line(374, 147, 400, 147, true)}
         ${box(404, 114, 168, 66, isRu ? "3. Поиск в БЗ" : "3. KB guidance", isRu ? "Qdrant · 11 тыс. инструкций" : "Qdrant · 11K+ articles", false)}
         ${line(572, 147, 598, 147, true)}

@@ -279,16 +279,6 @@ body.theme-dark .c1-arch-panel {
   border: 1px solid var(--d-line);
 }
 
-body.theme-dark .c1-boundaries {
-  background: var(--d-surface);
-  border-color: var(--d-line);
-  color: var(--d-muted);
-}
-
-body.theme-dark .c1-boundaries strong {
-  color: #ffffff;
-}
-
 body.theme-dark .pill-btn--dark {
   background: #ffffff;
   color: #05060a;

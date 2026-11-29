@@ -738,11 +738,6 @@
             </div>
           </div>
 
-          <div class="nda-bar c1-boundaries">
-            <strong>${t(D.ui.boundariesTitle)}</strong>
-            <div>${t(c.boundaries)}</div>
-          </div>
-
           <div class="c1-next-bar">
             <button class="c1-back-btn case-back-mono" style="margin:0;" data-nav="cases">← [ ${t(D.ui.backToCases)} ]</button>
             <button class="c1-next-btn" data-open-case="${next.id}">

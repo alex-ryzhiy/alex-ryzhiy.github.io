@@ -678,20 +678,6 @@ body.theme-c1 {
   line-height: 1.45;
 }
 
-.c1-boundaries {
-  background: var(--paper-pure);
-  border: 1px solid var(--line-light);
-  color: var(--ink-muted-light);
-  max-width: 980px;
-}
-
-.c1-boundaries strong {
-  display: block;
-  color: var(--ink-dark);
-  margin-bottom: 6px;
-  font-size: 0.88rem;
-}
-
 .c1-next-bar {
   display: flex;
   align-items: center;

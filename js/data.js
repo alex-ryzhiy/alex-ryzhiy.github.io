@@ -159,7 +159,6 @@ window.PORTFOLIO_DATA = {
     },
     execTakeaway: { en: "Executive takeaway", ru: "Вывод для руководителя" },
     architectureTitle: { en: "Architecture & Technology", ru: "Архитектура и технологии" },
-    boundariesTitle: { en: "Measurement & Confidentiality", ru: "Методика и конфиденциальность" },
     ndaNote: {
       en: "Architecture simplified for public reading; commercially sensitive employer names are anonymised; monetary figures are presented in USD.",
       ru: "Архитектура адаптирована для публичного формата; названия корпоративных работодателей обезличены там, где это требуется; все денежные значения приведены в USD."
@@ -285,10 +284,6 @@ window.PORTFOLIO_DATA = {
         en: "Margin protection rarely requires exotic technology — connecting existing operational events directly to financial accounting turns chronic leakage into repeatable cash recovery.",
         ru: "Защита маржи чаще всего строится не на сложной экзотике, а на жёсткой связке операционных событий с финансовым учётом: хронические потери превращаются в управляемый возврат денег."
       },
-      boundaries: {
-        en: "Monetary figures reflect 2025 operational reporting converted to USD using annual average FX rates. Deterministic logistics workflow automation — separated from AI initiatives.",
-        ru: "Денежный эквивалент приведён по данным отчёта 2025 года в USD по среднегодовому курсу. Это детерминированная автоматизация логистических операций, не относящаяся к эффекту ИИ."
-      },
       techStack: [
         { name: "WMS & Logistics Events", role: { en: "Captures transit discrepancies, defect evidence, and parcel state", ru: "Фиксация инцидентов, дефектов и статусов отправлений" } },
         { name: "Event Bus (Kafka)", role: { en: "Real-time event synchronization across inventory and claims", ru: "Потоковая синхронизация событий склада и претензий" } },
@@ -356,10 +351,6 @@ window.PORTFOLIO_DATA = {
         en: "AI amplifies operational discipline — it does not substitute for it. Putting clean queues, living knowledge, and human-in-the-loop verification ahead of models is what made the gain durable.",
         ru: "ИИ усиливает операционную дисциплину, но не заменяет её. Устойчивый эффект дали именно порядок в очередях, живая база знаний и финальная проверка человеком, а не просто подключение модели."
       },
-      boundaries: {
-        en: "Reported resolution share and speed gains reflect the combined multi-year programme (process redesign, Tracker migration, KB indexing, and AI agents). Causal AI-only uplift is intentionally not overstated.",
-        ru: "Доля решений без 3-й линии и ускорение реакции отражают совокупный эффект многолетней программы (процессы, переход в Tracker, база знаний и ИИ). Изолированный вклад только LLM намеренно не завышается."
-      },
       techStack: [
         { name: "LLM Pipeline (Qwen / Python)", role: { en: "Normalises incoming requests, classifies type/priority, parses screenshots", ru: "Очистка текста заявки, классификация типа/приоритета, разбор скриншотов" } },
         { name: "Qdrant Vector Store", role: { en: "Semantic retrieval across ~11,000 continuously indexed IT instructions", ru: "Семантический поиск по ~11 000 обновляемых ИТ-инструкций" } },
@@ -425,10 +416,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "In regulated industries, compliance is not a late-stage checklist — embedding GAMP 5 traceability from day one accelerates approval and strengthens data integrity.",
         ru: "В регулируемых отраслях комплаенс — не финальная галочка, а часть архитектуры: встроенная с первого дня прослеживаемость GAMP 5 ускоряет валидацию и повышает целостность данных."
-      },
-      boundaries: {
-        en: "User scope (114 QC employees) is confirmed in CV records; time and paper savings (74 hrs/day, −45%, 65 document types) derive from internal project documentation.",
-        ru: "Охват (114 сотрудников КК) подтверждён в CV; показатели экономии времени и бумаги (74 ч/день, −45%, 65 типов документов) взяты из проектной документации."
       },
       techStack: [
         { name: "LabWare LIMS", role: { en: "Core sample lifecycle, test workflows, and electronic audit trails", ru: "Жизненный цикл проб, методики испытаний и электронный аудит" } },
@@ -497,10 +484,6 @@ window.PORTFOLIO_DATA = {
         en: "Enterprise AI scales safely only when data access is treated as platform infrastructure — governed once at the protocol layer instead of re-invented per prompt or app.",
         ru: "Корпоративный ИИ масштабируется безопасно только тогда, когда доступ к данным становится платформенной инфраструктурой с единым контуром прав и аудита."
       },
-      boundaries: {
-        en: "Production status covers 3 resource servers as documented in August 2026. Fine-grained row/column isolation and legacy 1C proxy access remain staged roadmap items.",
-        ru: "Статус эксплуатации подтверждён для 3 resource-серверов на август 2026. Детальная изоляция строк/колонок и прокси-доступ к 1С относятся к следующим этапам."
-      },
       techStack: [
         { name: "FastMCP & Starlette", role: { en: "Isolated domain tool servers with strict input/operation contracts", ru: "Изолированные серверы инструментов со строгими контрактами операций" } },
         { name: "OAuth 2.0 / PKCE / JWT / TOTP", role: { en: "Explicit user authentication, scoped tokens, and session controls", ru: "Явная аутентификация, ограниченные токены и контроль сессий" } },
@@ -567,10 +550,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "AI agents compress full-stack delivery dramatically when paired with disciplined engineering guardrails — clear architecture, Git code reviews, staging permission checks, and automated tests.",
         ru: "ИИ-агенты кратно сжимают цикл разработки при условии жёсткой инженерной дисциплины: чёткая архитектура, ревью в Git, проверка прав на стенде и автотесты."
-      },
-      boundaries: {
-        en: "Core timeline (~6 months), team size (2 core + specialist support), and token spend (~2,000 USD) are operational records. Hypothetical 4-FTE benchmark comparisons (~72,000 USD) are kept separate from confirmed net savings.",
-        ru: "Срок (~6 месяцев), состав ядра (2 человека + ревью специалистов) и расход на токены (~2 000 USD) подтверждены. Условный бенчмарк ФОТ классической команды (~72 000 USD) отделён от чистой экономии."
       },
       techStack: [
         { name: "Agentic IDE (Claude / Codex)", role: { en: "UI prototyping, full-stack code generation, refactoring, and test authoring", ru: "Проектирование UI, генерация кода, рефакторинг и автотесты" } },
@@ -639,10 +618,6 @@ window.PORTFOLIO_DATA = {
         en: "High-trust professional teams adopt AI fastest when the tool removes administrative friction and prepares evidence — never pretending to replace professional sign-off.",
         ru: "Профессиональные команды с высокой ценой ошибки быстрее всего принимают ИИ, когда инструмент убирает рутину подготовки и подсвечивает риски, не подменяя решение эксперта."
       },
-      boundaries: {
-        en: "Time-reduction metrics (25–30 → 7–10 min, 30–40 hrs/month) are documented specifically for the 2025 claims scenario; contract review and regulatory request flows were handed over in October 2026.",
-        ru: "Замеры ускорения (25–30 → 7–10 мин, 30–40 ч/мес) относятся строго к претензионному сценарию по отчёту 2025 года. Сценарии договоров и госзапросов переданы в октябре 2026 года."
-      },
       techStack: [
         { name: "Document Classifier & LLM", role: { en: "Detects document type, extracts key terms, flags risks, drafts replies", ru: "Определение типа документа, извлечение реквизитов, замечания и черновики" } },
         { name: "Data Masking Layer", role: { en: "Sanitises sensitive entities before model inference", ru: "Маскировка чувствительных данных до обработки моделью" } },
@@ -708,10 +683,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "Separating the core checkout platform from country-specific fiscal and payment adapters turns international retail expansion from an IT bottleneck into a predictable rollout checklist.",
         ru: "Разделение единого ядра кассы и страновых платёжно-фискальных адаптеров превращает международные открытия из ИТ-риска в предсказуемый чек-лист."
-      },
-      boundaries: {
-        en: "Acquirer names and internal boutique turnover breakdowns are generalised for public presentation.",
-        ru: "Названия банков-эквайеров и внутренние обороты конкретных бутиков обобщены для публичной версии."
       },
       techStack: [
         { name: "Web POS Core", role: { en: "Unified boutique checkout UI, promotions, and customer lookup", ru: "Единый веб-интерфейс кассы, скидок и клиентских сценариев" } },
@@ -779,10 +750,6 @@ window.PORTFOLIO_DATA = {
         en: "Regulatory serialization succeeds when shop-floor hardware, ERP orders, and compliance reporting share one unambiguous event model rather than manual reconciliation bridges.",
         ru: "Регуляторная маркировка работает стабильно только тогда, когда линии, ERP-заказы и отчётность объединены единой событийной моделью без ручных перекладок."
       },
-      boundaries: {
-        en: "First batch size (1,664 packs, 2019) and company production scale (30M+ packs, 2021) are based on published company press releases and public industry conference materials.",
-        ru: "Объём первой партии (1 664 упаковки, 2019) и масштаб выпуска компании (30+ млн упаковок, 2021) подтверждены публичными пресс-релизами и материалами отраслевых конференций."
-      },
       techStack: [
         { name: "Packaging Lines & Aggregation", role: { en: "High-speed DataMatrix printing, optical verification, and box aggregation", ru: "Печать DataMatrix, оптическая верификация и агрегация коробов" } },
         { name: "SAP ERP & 1C", role: { en: "Production orders, batch management, warehouse & commercial movements", ru: "Производственные заказы, партии, склад и коммерческий учёт" } },
@@ -824,7 +791,7 @@ window.PORTFOLIO_DATA = {
       period: { en: "2022 – 2023", ru: "2022 – 2023" },
       stage: { en: "Registered Software & Enterprise Pilot", ru: "Регистрация ПО и корпоративный пилот" },
       metrics: [
-        { value: "#2023660092", label: { en: "Official software registration (2023)", ru: "Свидетельство о регистрации ПО (2023)" } },
+        { value: "100+", label: { en: "Active users of the pharma quality documentation system", ru: "Активных пользователей системы документации по качеству в фармкомпании" } },
         { value: "~2,000 docs", label: { en: "Enterprise pilot corpus (~25,000 pages)", ru: "Документов в пилоте (~25 000 страниц)" } },
         { value: "Hybrid NLP", label: { en: "Full-text + BERT semantic passage retrieval", ru: "Полнотекстовый + семантический поиск BERT" } }
       ],
@@ -849,10 +816,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "Combining deterministic full-text matching with semantic embeddings solves enterprise search far more reliably than either approach alone — especially for regulatory acronyms and exact IDs.",
         ru: "Гибрид точного полнотекстового поиска и семантики решает корпоративные задачи намного надёжнее каждого метода по отдельности, особенно при поиске кодов, терминов и регламентов."
-      },
-      boundaries: {
-        en: "Software registration (#2023660092, 2023) is documented by official certificate; pilot corpus size (~2,000 documents / ~25,000 pages) comes from project pilot materials.",
-        ru: "Регистрация ПО (№ 2023660092, 2023) подтверждена свидетельством; масштаб пилотного корпуса (~2 000 документов / ~25 000 страниц) приведён по материалам пилота."
       },
       techStack: [
         { name: "BERT Semantic Embeddings", role: { en: "Captures meaning and paraphrases across Russian/English technical text", ru: "Понимание смысла и перефразировок в корпоративных документах" } },
@@ -920,10 +883,6 @@ window.PORTFOLIO_DATA = {
         en: "Early-stage healthtech products earn partner trust by showing a clear clinical workflow and realistic pilot scope rather than over-engineering before clinic validation.",
         ru: "В цифровом здравоохранении доверие партнёров на ранней стадии строится вокруг понятного клинического сценария и реалистичного пилота, а не избыточной разработки до проверки гипотез."
       },
-      boundaries: {
-        en: "Product stage is explicitly marked as Web Beta / pilot preparation. Support cap (~14,000 USD) is converted using 2020 annual average FX rates per project guidelines.",
-        ru: "Стадия продукта явно указана как веб-бета и подготовка пилотов. Эквивалент поддержки (~14 тыс. USD) рассчитан по среднегодовому курсу 2020 года."
-      },
       techStack: [
         { name: "Vaccination Schedule Engine", role: { en: "Personalised timeline logic based on age and clinical guidelines", ru: "Логика персонального календаря прививок по рекомендациям" } },
         { name: "Web Beta Application", role: { en: "Patient onboarding, vaccination record, and clinic discovery UI", ru: "Веб-интерфейс пациента, карта прививок и подбор клиник" } },
@@ -989,10 +948,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "An IT organisation shifts from cost center to strategic partner the moment it monetises operational data assets that compliance already requires collecting.",
         ru: "ИТ-функция переходит из центра затрат в бизнес-партнёра, когда начинает создавать коммерческую ценность на данных, которые компания всё равно обязана собирать по закону."
-      },
-      boundaries: {
-        en: "Global partner names are generalised pending disclosure approval; commercial production status and 50K USD revenue are documented in IT strategy outcomes.",
-        ru: "Названия конкретных глобальных партнёров обобщены до согласования публикации; промышленная эксплуатация и выручка 50 тыс. USD подтверждены в итогах ИТ-стратегии."
       },
       techStack: [
         { name: "MDLP Serialization Feeds", role: { en: "Pack-level circulation, regional stocks, and pharmacy withdrawal events", ru: "Данные о движении упаковок, остатках и выбытии в регионах" } },
@@ -1060,10 +1015,6 @@ window.PORTFOLIO_DATA = {
         en: "Large infrastructure transformations hinge as much on aligning multi-party governance and funding milestones as on the underlying telemetry and modelling stack.",
         ru: "В масштабных инфраструктурных программах согласование требований и финансирования между всеми участниками так же критично, как и сама технологическая платформа."
       },
-      boundaries: {
-        en: "Asset count (1,184) and connected telemetry sites (20) are cited directly from the 2015 public concession report.",
-        ru: "Число объектов модели (1 184) и подключённых узлов телеметрии (20) приведены строго по публичному отчёту концессии за 2015 год."
-      },
       techStack: [
         { name: "Network Asset Registry", role: { en: "Structured digital inventory of 1,184 water utility facilities", ru: "Структурированный цифровой реестр 1 184 объектов сети" } },
         { name: "IIoT / Field Telemetry", role: { en: "Automated pressure and flow signals from 20 key sites", ru: "Передача показаний давления и расхода с 20 ключевых точек" } },
@@ -1129,10 +1080,6 @@ window.PORTFOLIO_DATA = {
       takeaway: {
         en: "Putting structured digital capture directly in the hands of field staff eliminates double entry and immediately expands operational capacity without adding headcount.",
         ru: "Перенос цифровой фиксации непосредственно в руки полевых сотрудников устраняет двойной ввод и кратно повышает пропускную способность службы без расширения штата."
-      },
-      boundaries: {
-        en: "1.7M+ USD reflects billed assessments converted at 2017 average FX rates (actual cash collections are distinct from billed accruals). Software registered under corporate rightsholder (#2018612366).",
-        ru: "Свыше 1,7 млн USD отражают сумму начислений в пересчёте по курсу 2017 года (фактические поступления учитываются отдельно). ПО зарегистрировано на корпоративного правообладателя (№ 2018612366)."
       },
       techStack: [
         { name: "Mobile Field App", role: { en: "Route maps, visit checklists, meter capture, and geo-tagged photos", ru: "Карта выездов, карточка заявки, показания и фотофиксация" } },

@@ -218,6 +218,11 @@ window.PORTFOLIO_DATA = {
       },
       rankingsTitle: { en: "Executive rankings & awards", ru: "Профессиональные рейтинги и награды" },
       ipTitle: { en: "Registered software & IP", ru: "Свидетельства о регистрации ПО" },
+      additionalIpTitle: { en: "Additional software registrations", ru: "Другие свидетельства о регистрации ПО" },
+      additionalIpContext: {
+        en: "Led product development and prepared the registration documents. The company holds the rights.",
+        ru: "Руководил разработкой продуктов и готовил документы для регистрации. Права принадлежат компании."
+      },
       talksTitle: { en: "Public speaking, expertise & education", ru: "Выступления, экспертиза и образование" }
     }
   },
@@ -1314,6 +1319,16 @@ window.PORTFOLIO_DATA = {
         role: { en: "IT Products Head · Corporate rightsholder", ru: "Руководитель ИТ-продуктов · Корпоративный правообладатель" },
         caseId: "digital-water"
       }
+    ],
+    additionalCertificates: [
+      { numbers: "№ 2017618874 · № 2017662019", title: { en: "Collections Management (original and 2.0)", ru: "Управление собираемостью (исходная версия и 2.0)" } },
+      { numbers: "№ 2018610152", title: { en: "Central Dashboard", ru: "Центральная панель" } },
+      { numbers: "№ 2018662012", title: { en: "Operating Log 2.0", ru: "Режимный лист 2.0" } },
+      { numbers: "№ 2018662013", title: { en: "State Housing & Utilities System Integration 1.0", ru: "Интеграция ГосИС ЖКХ 1.0" } },
+      { numbers: "№ 2018662971", title: { en: "Contact Centre 1.0", ru: "Контакт-Центр 1.0" } },
+      { numbers: "№ 2018662972", title: { en: "Chemical Water Treatment 1.0", ru: "ХимВодоПодготовка 1.0" } },
+      { numbers: "№ 2018662973", title: { en: "Mobile Heating Inspector 2.0", ru: "Мобильный теплоинспектор 2.0" } },
+      { numbers: "№ 2018662974", title: { en: "Sales Management 2.0", ru: "Управление сбытом 2.0" } }
     ],
     talksAndCredentials: [
       {

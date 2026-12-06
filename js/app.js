@@ -22,10 +22,30 @@
   let activeRevealObserver = null;
   let activeScrollRevealCleanup = null;
 
+  const EMAIL = "alexeyr9@gmail.com";
+  const LINKEDIN = "https://www.linkedin.com/in/alexey-ryzhiy/";
+
   function t(obj) {
     if (!obj) return "";
     if (typeof obj === "string") return obj;
     return obj.en || "";
+  }
+
+  function stripYearText(str) {
+    return String(str || "")
+      .replace(/\s*\(20\d{2}(?:[–-]20\d{2})?\)/g, "")
+      .trim();
+  }
+
+  function getHomeCardModel(c) {
+    if (D.homeCards && D.homeCards[c.id]) return D.homeCards[c.id];
+    return {
+      badge: t(c.sector),
+      title: t(c.title),
+      summary: t(c.tagline),
+      metric: c.heroMetric.value,
+      metricSub: stripYearText(t(c.heroMetric.unit))
+    };
   }
 
   function parseHash() {
@@ -188,6 +208,7 @@
                 )
                 .join("")}
             </nav>
+            <button class="nav-contact-btn" data-scroll-contact="1">Let's talk ↗</button>
           </div>
         </div>
       </header>
@@ -289,6 +310,33 @@
     `;
   }
 
+  function renderHomeTileCard(c) {
+    const m = getHomeCardModel(c);
+    return `
+      <button class="home-tile case-card" data-preview-case="${c.id}">
+        <div class="home-tile-media">
+          ${renderCaseArtwork(c, false)}
+        </div>
+        <div class="home-tile-body">
+          <div>
+            <span class="home-tile-tag">${m.badge}</span>
+            <div class="home-metric-bar">
+              <div class="home-metric-left">
+                <span class="home-metric-val num">${m.metric}</span>
+                <span class="home-metric-sub">${m.metricSub}</span>
+              </div>
+              <span class="home-tile-arrow">↗</span>
+            </div>
+            <div class="home-tile-text">
+              <h3>${m.title}</h3>
+              <p>${m.summary}</p>
+            </div>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
   // =========================================================================
   // PAGE 1: ABOUT / HOME
   // =========================================================================
@@ -308,7 +356,8 @@
             <h1>${t(D.hero.title)}</h1>
             <p class="c1-hero-sub">${t(D.hero.subtitle)}</p>
             <div class="c1-hero-actions">
-              <button class="pill-btn pill-btn--light" data-nav="cases">${t(D.hero.cta)}</button>
+              <button class="pill-btn pill-btn--light" data-scroll-contact="1">${t(D.hero.cta)} ↗</button>
+              <button class="pill-btn pill-btn--ghost" data-scroll-projects="1">${t(D.hero.projectsCta)} ↓</button>
               <button class="pill-btn pill-btn--ghost" data-nav="ai">${t(D.hero.secondaryCta)} <span class="arrow">↗</span></button>
             </div>
           </div>
@@ -334,18 +383,19 @@
         </div>
       </section>
 
-      <section class="c1-projects">
+      <section class="c1-projects" id="selected-projects">
         <div class="wrap">
           <div class="c1-section-head">
             <div>
-              <div class="eyebrow" style="color:var(--ink-muted-light);margin-bottom:8px;">[ 01 — 06 ]</div>
+              <div class="eyebrow" style="color:var(--cobalt-bright);margin-bottom:8px;">[ ${t(D.ui.selectedProjectsEyebrow)} ]</div>
               <h2>${t(D.ui.selectedProjects)}</h2>
+              <p class="home-section-sub">${t(D.ui.selectedProjectsSub)}</p>
             </div>
             <button class="c1-all-link" data-nav="cases">${t(D.ui.viewAllProjects)} <span class="arrow">↗</span></button>
           </div>
 
-          <div class="split-projects-stack">
-            ${featured.map((c, i) => renderSplitProjectCard(c, i, featured.length)).join("")}
+          <div class="home-tiles-grid">
+            ${featured.map((c) => renderHomeTileCard(c)).join("")}
           </div>
         </div>
       </section>
@@ -358,9 +408,20 @@
               <strong>${t(D.brand)}</strong>
               ${t(D.roleShort)}
             </div>
+            <div class="home-portrait-contact" id="contact-target">
+              <div class="home-portrait-head">
+                <span class="home-status-dot"></span>
+                <span>${D.aboutBlock.contact.heading}</span>
+              </div>
+              <p class="home-portrait-note">${D.aboutBlock.contact.note}</p>
+              <div class="home-portrait-btns">
+                <a class="home-mini-btn home-mini-btn--primary" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <button class="home-mini-btn home-mini-btn--ghost" data-copy-email="${EMAIL}">${EMAIL} · Copy</button>
+              </div>
+            </div>
           </div>
           <div class="c1-about-main">
-            <div class="eyebrow" style="color:var(--cobalt);">[ ${t(D.aboutBlock.label)} ]</div>
+            <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(D.aboutBlock.label)} ]</div>
             <h2>${t(D.aboutBlock.heading)}</h2>
             <p class="c1-about-bio">${t(D.aboutBlock.bio)}</p>
             <div class="c1-expertise-row">
@@ -377,7 +438,7 @@
             </div>
             <div class="c1-recog-row">
               <div>
-                <div class="eyebrow" style="color:var(--ink-muted-light);margin-bottom:6px;">[ ${t(D.aboutBlock.recognitionTitle)} ]</div>
+                <div class="eyebrow" style="color:var(--d-muted);margin-bottom:6px;">[ ${t(D.aboutBlock.recognitionTitle)} ]</div>
                 <p>${t(D.aboutBlock.recognitionSummary)}</p>
               </div>
               <button class="pill-btn pill-btn--dark" data-nav="recognition">${t(D.aboutBlock.recognitionTitle)} <span class="arrow">↗</span></button>
@@ -786,6 +847,8 @@
     const prevId = D.cases[(idx - 1 + D.cases.length) % D.cases.length].id;
     const nextId = D.cases[(idx + 1) % D.cases.length].id;
     const isRu = state.lang === "ru";
+    const fromHome = state.page === "about";
+    const homeCard = fromHome ? getHomeCardModel(c) : null;
 
     backdrop.classList.remove("is-open");
     backdrop.innerHTML = `
@@ -796,9 +859,9 @@
         </div>
         <div class="pm-body">
           <div class="pm-header">
-            <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${t(c.group)} · ${c.year} ]</div>
-            <h2>${t(c.title)}</h2>
-            <p class="pm-tagline">${t(c.tagline)}</p>
+            <div class="eyebrow" style="color:var(--cobalt-bright);">[ ${fromHome ? homeCard.badge : `${t(c.group)} · ${c.year}`} ]</div>
+            <h2>${fromHome ? homeCard.title : t(c.title)}</h2>
+            <p class="pm-tagline">${fromHome ? homeCard.summary : t(c.tagline)}</p>
           </div>
           <div class="pm-details">
             <div class="pm-kpis">
@@ -807,7 +870,7 @@
                   (m) => `
                   <div class="pm-kpi">
                     <strong class="num">${m.value}</strong>
-                    <span>${t(m.label)}</span>
+                    <span>${fromHome ? stripYearText(t(m.label)) : t(m.label)}</span>
                   </div>
                 `
                 )
@@ -819,9 +882,12 @@
                 <button class="pm-nav-btn" data-preview-case="${prevId}" aria-label="Previous project">←</button>
                 <button class="pm-nav-btn" data-preview-case="${nextId}" aria-label="Next project">→</button>
               </div>
-              <button class="pill-btn pill-btn--light" data-open-case="${c.id}">
-                ${isRu ? "Открыть полный кейс и схему" : "Open full STAR & architecture"} <span class="arrow">↗</span>
-              </button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="pill-btn pill-btn--ghost" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <button class="pill-btn pill-btn--light" data-open-case="${c.id}">
+                  ${isRu ? "Открыть полный кейс и схему" : "Open full technical case"} <span class="arrow">↗</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -865,6 +931,41 @@
   }
 
   document.addEventListener("click", (e) => {
+    const copyBtn = e.target.closest("[data-copy-email]");
+    if (copyBtn) {
+      const addr = copyBtn.getAttribute("data-copy-email");
+      const origText = copyBtn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(() => {
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => {
+            copyBtn.textContent = origText;
+          }, 1800);
+        });
+      } else {
+        window.location.href = `mailto:${addr}`;
+      }
+      return;
+    }
+
+    const scrollContact = e.target.closest("[data-scroll-contact]");
+    if (scrollContact) {
+      if (state.page !== "about") {
+        state.page = "about";
+        render(false);
+      }
+      const el = document.getElementById("contact-target");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const scrollProjects = e.target.closest("[data-scroll-projects]");
+    if (scrollProjects) {
+      const el = document.getElementById("selected-projects");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
     const closeBtn = e.target.closest("[data-close-modal]");
     if (closeBtn) {
       state.modalCaseId = null;

@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
   ],
   hero: {
     eyebrow: {
-      en: "CIO · IT Director · Enterprise Transformation",
+      en: "CIO · IT Director · Digital Transformation",
       ru: "CIO · ИТ-директор · Цифровая трансформация"
     },
     title: {
@@ -27,11 +27,15 @@ window.PORTFOLIO_DATA = {
       ru: "Лидер цифровой трансформации"
     },
     subtitle: {
-      en: "I build digital solutions for large organisations and help them achieve measurable business results by automating processes and implementing enterprise systems.",
+      en: "I help large retail, e-commerce, and pharma companies turn technology and practical AI into measurable profit, speed, and operational clarity.",
       ru: "Создаю цифровые решения для крупных компаний и помогаю им получать измеримый бизнес-эффект от автоматизации и внедрения корпоративных систем."
     },
     cta: {
-      en: "Explore case studies",
+      en: "Let's talk",
+      ru: "Связаться"
+    },
+    projectsCta: {
+      en: "Explore projects",
       ru: "Смотреть проекты"
     },
     secondaryCta: {
@@ -43,55 +47,104 @@ window.PORTFOLIO_DATA = {
   scaleStrip: [
     {
       value: "30+",
-      en: "Technology projects and initiatives",
+      en: "Enterprise projects delivered end-to-end",
       ru: "Технологических проектов и инициатив"
     },
     {
       value: "11+",
-      en: "Years leading IT across 7 countries",
+      en: "Years leading IT teams across 7 countries",
       ru: "Лет управления ИТ в 7 странах"
     },
     {
       value: "4",
-      en: "Sectors: international retail, e-com, GxP pharma & utilities",
+      en: "Industries: retail, e-commerce, pharma & utilities",
       ru: "Секторы: международный ритейл, e-com, GxP-фарма и ЖКХ"
     }
   ],
   aboutBlock: {
-    label: { en: "About & Scope", ru: "Обо мне и масштаб" },
+    label: { en: "About & Leadership", ru: "Обо мне и масштаб" },
     heading: {
       en: "Connecting technology, teams, and business economics.",
       ru: "Связываю технологии, команды и экономику бизнеса."
     },
     bio: {
-      en: "Hands-on IT & transformation leader across international retail, e-commerce, regulated pharmaceuticals, and utilities. Focused on measurable growth, margin protection, resilient enterprise architecture, and governed applied AI.",
+      en: "Hands-on CIO & IT Director with 11+ years turning complex operations into reliable, profitable digital systems across international retail, e-commerce, regulated pharma, and utilities.",
       ru: "Практикующий ИТ-лидер и руководитель трансформаций в международном ритейле, e-commerce, регулируемой фармацевтике и инфраструктурных компаниях. Фокус — измеримый рост, защита маржи, устойчивая архитектура и управляемый прикладной ИИ."
+    },
+    contact: {
+      heading: "Let's talk",
+      note: "Advisory, digital transformation, and applied AI."
     },
     expertiseTitle: { en: "Areas of expertise", ru: "Направления экспертизы" },
     expertiseItems: [
       {
-        en: "Enterprise platforms & integrations",
-        ru: "Корпоративные платформы и интеграции",
-        descEn: "ERP, WMS, POS, LIMS, event-driven Kafka buses, multi-jurisdiction rollouts.",
-        descRu: "ERP, WMS, POS, LIMS, потоковые интеграции Kafka, международные запуски."
+        en: "Business Impact & Margin",
+        ru: "Автоматизация операций и защита маржи",
+        descEn: "Turning operational leaks, manual paperwork, and slow handoffs into measurable financial recovery and cost savings.",
+        descRu: "Возврат претензий перевозчикам, защита от ценовых ошибок, лояльность, GxP-валидация."
       },
       {
-        en: "Data & governed applied AI",
+        en: "Practical, Safe AI",
         ru: "Данные и управляемый ИИ",
-        descEn: "Production MCP servers, RAG knowledge bases, AI service desks, legal intake, AI SDLC.",
+        descEn: "Deploying AI assistants across support, legal, analytics, and software delivery with strict data security and human oversight.",
         descRu: "Продуктивные MCP-серверы, базы знаний RAG, ИИ в поддержке, юроперациях и разработке."
       },
       {
-        en: "Operations & margin automation",
-        ru: "Автоматизация операций и защита маржи",
-        descEn: "Carrier claims recovery, pricing safeguards, loyalty platforms, GxP compliance.",
-        descRu: "Возврат претензий перевозчикам, защита от ценовых ошибок, лояльность, GxP-валидация."
+        en: "Multi-Country Scale",
+        ru: "Корпоративные платформы и интеграции",
+        descEn: "Leading cross-functional teams and rolling out retail, logistics, and audit-ready pharma platforms across 7 countries.",
+        descRu: "ERP, WMS, POS, LIMS, потоковые интеграции Kafka, международные запуски."
       }
     ],
     recognitionTitle: { en: "Recognition", ru: "Признание" },
     recognitionSummary: {
-      en: "Top-100 IT Leaders (2022–2026) · #1 Pharma IT Director (Top-1000 Managers, 2022) · Co-author of registered enterprise AI software · BioMedTech accelerator award.",
+      en: "Top-100 IT Leaders (5 consecutive years) · #1 Pharma IT Director (Top-1000 Managers) · Co-author of registered enterprise AI software · BioMedTech award.",
       ru: "«Топ-100 ИТ-лидеров» (2022–2026) · 1-е место среди ИТ-директоров фармы («Топ-1000 менеджеров», 2022) · Соавтор зарегистрированного ИИ-ПО · Награда BioMedTech."
+    }
+  },
+  // Plain-English, recruiter- and executive-friendly homepage cards (no years on home)
+  homeCards: {
+    "carrier-claims": {
+      badge: "Cost Recovery · Logistics",
+      title: "Automated Carrier Claims",
+      summary: "Turned damaged-delivery paperwork into an automated cash-recovery flow linking warehouses directly with finance.",
+      metric: "$600–720K",
+      metricSub: "recovered · 2,500+ manual hrs/yr saved"
+    },
+    "ai-service": {
+      badge: "Applied AI · IT Support",
+      title: "AI-Powered IT Support",
+      summary: "7 AI assistants support 86,000+ yearly requests so issues get resolved fast without pulling in engineers.",
+      metric: "90%+",
+      metricSub: "of 86K+ tickets solved without engineers"
+    },
+    "labware-lims": {
+      badge: "Pharma · Quality Control",
+      title: "Paperless Pharma Quality Labs",
+      summary: "Digitized lab testing, instrument capture, and audit trails for 114 quality specialists under international GMP standards.",
+      metric: "74 hrs/day",
+      metricSub: "saved · −45% paper · 114 lab staff"
+    },
+    "enterprise-mcp": {
+      badge: "Applied AI · Data Security",
+      title: "Secure Corporate AI Data Hub",
+      summary: "Governed access gateway letting teams use AI on company sales data and internal guides with full audit logs.",
+      metric: "20 datasets",
+      metricSub: "& 12,000+ guides opened safely to AI"
+    },
+    "ai-sdlc": {
+      badge: "Applied AI · Fast Delivery",
+      title: "Loyalty Platform Built with AI",
+      summary: "Shipped a full corporate loyalty web app from idea to customer demo using AI coding agents.",
+      metric: "2 builders",
+      metricSub: "shipped in ~6 mo · ~$2K AI spend"
+    },
+    "legal-ai": {
+      badge: "Applied AI · Legal Ops",
+      title: "AI Assistant for Legal Teams",
+      summary: "Automated intake and first-draft replies for claims, contracts, and regulatory requests — lawyers keep final sign-off.",
+      metric: "3× faster",
+      metricSub: "7–10 min/claim · 30–40 hrs/mo freed"
     }
   },
   domains: [
@@ -140,7 +193,12 @@ window.PORTFOLIO_DATA = {
     { id: "ai", en: "Applied AI", ru: "Прикладной ИИ" }
   ],
   ui: {
-    selectedProjects: { en: "Selected case studies", ru: "Избранные проекты" },
+    selectedProjectsEyebrow: { en: "PROVEN BUSINESS IMPACT", ru: "ИЗМЕРИМЫЙ БИЗНЕС-ЭФФЕКТ" },
+    selectedProjects: { en: "Selected projects & measurable results", ru: "Избранные проекты и результаты" },
+    selectedProjectsSub: {
+      en: "Click any project for a quick executive summary, key metrics, and full architecture.",
+      ru: "Нажмите на любой проект для краткого резюме, ключевых метрик и архитектуры."
+    },
     selectedProjectSingular: { en: "Selected project", ru: "Избранный проект" },
     viewAllProjects: { en: "View all 26 projects", ru: "Смотреть все 26 проектов" },
     exploreCase: { en: "Read case", ru: "Читать кейс" },
